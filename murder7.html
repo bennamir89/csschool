@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Year 7-2: The Sabotaged Science & Math Vault</title>
+  <style>
+    /* ==================== FORENSIC MUSEUM VAULT DESIGN TOKENS ==================== */
+    :root {
+      --vault-950: #061311;
+      --vault-900: #0c211d;
+      --vault-850: #132e29;
+      --vault-800: #193b35;
+      --vault-700: #255249;
+      --border: #1f473f;
+      --border-bright: #2e695d;
+      --text-100: #f3faf8;
+      --text-200: #d5ebe5;
+      --text-300: #a8ccc3;
+      --text-400: #76a398;
+      --text-500: #4f7a70;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-300: #fcd34d;
+      --teal-400: #2dd4bf;
+      --teal-300: #5eead4;
+      --emerald-400: #34d399;
+      --crimson-600: #dc2626;
+      --crimson-500: #ef4444;
+      --crimson-400: #f87171;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-2xl: 24px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--vault-950);
+      color: var(--text-100);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(45, 212, 191, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        linear-gradient(to right, rgba(45, 212, 191, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--vault-900); }
+    ::-webkit-scrollbar-thumb { background: var(--vault-700); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+    /* ==================== BUTTONS & FORM ELEMENTS ==================== */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-500), var(--amber-400));
+      color: var(--vault-950);
+      font-weight: 800;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+    .btn-amber:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-teal {
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--teal-300);
+      border-color: rgba(45, 212, 191, 0.4);
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      padding: 0.48rem 0.85rem;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-teal:hover { background: rgba(45, 212, 191, 0.22); border-color: var(--teal-400); }
+
+    .btn-ghost {
+      background: var(--vault-800);
+      color: var(--text-200);
+      border-color: var(--border-bright);
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      padding: 0.48rem 0.85rem;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-ghost:hover { background: var(--vault-700); border-color: var(--amber-400); }
+
+    .btn-crimson {
+      background: var(--crimson-600);
+      color: #fff;
+      font-weight: 800;
+      border-radius: var(--radius-md);
+      padding: 0.65rem 1.15rem;
+      font-size: 0.86rem;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.3);
+    }
+    .btn-crimson:hover { background: var(--crimson-500); }
+
+    select, input[type="number"], input[type="text"], textarea {
+      font-family: inherit;
+      background: var(--vault-950);
+      color: var(--text-100);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-md);
+      padding: 0.62rem 0.85rem;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--teal-400); }
+
+    /* ==================== STICKY TELEMETRY HEADER ==================== */
+    header.vault-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 19, 17, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0.72rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand-cluster { display: flex; align-items: center; gap: 0.75rem; }
+    .vault-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.18), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: var(--teal-300);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+    }
+    .telemetry-sub {
+      font-size: 0.74rem;
+      color: var(--text-300);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .telemetry-tag {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--amber-400);
+      text-transform: uppercase;
+    }
+    .header-title { font-size: 0.98rem; font-weight: 800; color: #fff; }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.48rem;
+    }
+    .telemetry-pill {
+      background: var(--vault-850);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.72rem;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      color: var(--text-300);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .telemetry-pill strong { font-family: var(--font-mono); color: var(--teal-300); font-size: 0.88rem; }
+
+    /* Countdown Timer Controls */
+    .timer-module {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--vault-900);
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-md);
+    }
+    .timer-module.urgent {
+      border-color: var(--crimson-500);
+      background: rgba(127, 29, 29, 0.45);
+      animation: pulseAlarm 1s infinite;
+    }
+    @keyframes pulseAlarm {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--amber-400);
+      letter-spacing: 0.05em;
+      min-width: 56px;
+      text-align: center;
+    }
+    .timer-module.urgent .timer-readout { color: var(--crimson-400); }
+    .mini-ctrl {
+      background: var(--vault-800);
+      color: var(--text-200);
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      padding: 0.14rem 0.4rem;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .mini-ctrl:hover { border-color: var(--amber-400); color: #fff; }
+
+    /* ==================== COLLAPSIBLE A=1..Z=26 CIPHER DRAWER ==================== */
+    .cipher-drawer {
+      border-top: 1px solid var(--border);
+      background: rgba(6, 19, 17, 0.98);
+      padding: 0.85rem 1rem;
+    }
+    .cipher-drawer-inner { max-width: 1300px; margin: 0 auto; }
+    .cipher-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .cipher-matrix {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 0.3rem;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    @media (min-width: 920px) {
+      .cipher-matrix { grid-template-columns: repeat(26, minmax(0, 1fr)); }
+    }
+    .matrix-cell {
+      background: var(--vault-900);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.25rem 0.1rem;
+    }
+    .matrix-cell.c-highlight {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-400);
+      color: var(--amber-300);
+    }
+    .matrix-cell .m-num { font-size: 0.65rem; color: var(--text-400); }
+    .matrix-cell .m-let { font-size: 0.8rem; font-weight: 800; }
+
+    /* ==================== LAYOUT CONTAINERS & CARDS ==================== */
+    .wrap-setup { max-width: 940px; margin: 0 auto; padding: 2rem 1rem; }
+    .wrap-main { max-width: 1300px; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: flex; flex-direction: column; gap: 1.4rem; }
+
+    .vault-panel {
+      background: rgba(12, 33, 29, 0.95);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      padding: 1.5rem;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) { .vault-panel { padding: 2rem; } }
+
+    .vault-stripe {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--teal-400), var(--amber-400), var(--emerald-400));
+    }
+
+    /* ==================== SETUP SCREEN ==================== */
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-300);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--amber-400);
+    }
+    .mission-title {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0.9rem 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .mission-title span { color: var(--teal-400); }
+    .mission-brief { color: var(--text-200); font-size: 0.98rem; margin-bottom: 1.5rem; }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .brief-card {
+      background: var(--vault-850);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+    }
+    .brief-card h3 { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 0.35rem; }
+    .brief-card p { font-size: 0.8rem; color: var(--text-300); }
+
+    .squad-box {
+      background: var(--vault-950);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .squad-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .squad-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .lbl-mono {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+      font-weight: 800;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .preset-btns { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .preset-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--vault-800);
+      color: var(--text-200);
+      border-color: var(--border-bright);
+    }
+    .preset-btn.active {
+      background: var(--teal-400);
+      color: var(--vault-950);
+      border-color: var(--teal-300);
+    }
+
+    /* ==================== TELEMETRY BOARDS (ALPHA & BETA) ==================== */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+    @media (min-width: 960px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .log-board {
+      background: var(--vault-950);
+      border-radius: var(--radius-xl);
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+    }
+    .log-board.alpha { border-color: rgba(45, 212, 191, 0.42); }
+    .log-board.beta { border-color: rgba(245, 158, 11, 0.42); }
+
+    .log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .slots-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .telemetry-slot {
+      width: 48px;
+      height: 60px;
+      border-radius: 11px;
+      background: var(--vault-900);
+      border: 1px dashed var(--border-bright);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .telemetry-slot.unlocked-alpha {
+      border-style: solid;
+      border-color: var(--teal-400);
+      background: rgba(45, 212, 191, 0.16);
+    }
+    .telemetry-slot.unlocked-beta {
+      border-style: solid;
+      border-color: var(--amber-400);
+      background: rgba(245, 158, 11, 0.16);
+    }
+    .slot-meta { font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-400); }
+    .slot-char { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; color: #fff; }
+
+    .shift-banner {
+      background: var(--vault-900);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+    }
+    .target-code-box {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.14em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--vault-950);
+      border: 1px solid var(--border-bright);
+    }
+
+    /* ==================== FILTER TABS & CLUE CARDS ==================== */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .log-tab {
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--vault-850);
+      color: var(--text-200);
+      border-color: var(--border);
+    }
+    .log-tab.active {
+      background: var(--teal-400);
+      color: var(--vault-950);
+      border-color: var(--teal-300);
+    }
+
+    .clues-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+    @media (min-width: 820px) {
+      .clues-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .clue-card {
+      background: rgba(12, 33, 29, 0.95);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+    }
+    .clue-card.solved {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+    .clue-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .badge-alpha {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--teal-300);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+    }
+    .badge-beta {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber-300);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+    }
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 7px;
+      background: var(--vault-850);
+      color: var(--text-300);
+      border: 1px solid var(--border);
+    }
+    .clue-prompt {
+      font-size: 0.96rem;
+      color: var(--text-100);
+      font-weight: 500;
+      line-height: 1.55;
+    }
+    .forensic-hint {
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--teal-300);
+    }
+    .clue-actions {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ans-input {
+      width: 120px;
+      font-family: var(--font-mono);
+      padding: 0.48rem 0.7rem;
+      font-size: 0.9rem;
+    }
+    .ans-input.err { border-color: var(--crimson-500); }
+
+    /* ==================== ACCUSATION & ROSTER ==================== */
+    .warrant-box {
+      background: var(--vault-950);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+    }
+    .warrant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .suspect-roster {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    .roster-card {
+      background: var(--vault-950);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.76rem;
+    }
+    .roster-card.cleared {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    /* ==================== FLOATING SCRATCHPAD ==================== */
+    .floating-pad {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 50;
+      width: min(390px, calc(100vw - 2rem));
+      background: var(--vault-900);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-xl);
+      padding: 1rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ==================== SUMMARY SCREEN ==================== */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .summary-stat {
+      background: var(--vault-850);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+    }
+    .summary-stat .s-lbl { font-size: 0.74rem; color: var(--text-300); }
+    .summary-stat .s-val { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 800; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY VAULT TELEMETRY BAR ==================== -->
+  <header id="vault-header" class="vault-header hidden">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <div class="vault-emblem">7-2</div>
+        <div>
+          <div class="telemetry-sub">
+            <span class="telemetry-tag">Vault Log #7-2027</span>
+            <span>•</span>
+            <span id="header-squad-label">Investigators</span>
+          </div>
+          <div class="header-title">The Sabotaged Science &amp; Math Vault</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="telemetry-pill">
+          <span>Telemetry:</span>
+          <strong id="header-progress">0 / 14</strong>
+        </div>
+
+        <button type="button" class="btn-teal" onclick="toggleCipherDrawer()">
+          <span>🔑 Cipher Matrix (C=3)</span>
+        </button>
+
+        <button type="button" class="btn-ghost" onclick="toggleScratchpad()">
+          <span>🧮 Caesar (-3) &amp; Scratchpad</span>
+        </button>
+
+        <button type="button" class="btn-ghost" onclick="downloadStandaloneHTML()" title="Download offline HTML file">
+          <span>⬇ Download HTML</span>
+        </button>
+
+        <div id="timer-module" class="timer-module">
+          <button type="button" class="mini-ctrl" onclick="adjustTimerSeconds(-300)" title="Subtract 5 minutes">-5m</button>
+          <span class="timer-readout" id="timer-readout">30:00</span>
+          <button type="button" class="mini-ctrl" onclick="adjustTimerSeconds(300)" title="Add 5 minutes">+5m</button>
+          <button type="button" id="pause-btn" class="mini-ctrl" onclick="togglePause()" title="Pause or Resume Timer">II</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Number Substitution Grid (A=1 to Z=26) -->
+    <div id="cipher-drawer" class="cipher-drawer hidden">
+      <div class="cipher-drawer-inner">
+        <div class="cipher-bar-top">
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.78rem;font-weight:800;color:var(--teal-300);text-transform:uppercase;">
+              Number Substitution Matrix (A = 1 ... C = 3 ... Z = 26)
+            </span>
+            <span class="mono" style="font-size:0.72rem;background:rgba(245,158,11,0.18);color:var(--amber-300);padding:0.15rem 0.5rem;border-radius:999px;border:1px solid rgba(245,158,11,0.38);">
+              Example: C = 3
+            </span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-300);">
+            <span>Shift Preview:</span>
+            <button type="button" class="mini-ctrl" onclick="adjustMatrixPreview(-1)">-1</button>
+            <span id="matrix-shift-label" class="mono" style="color:var(--amber-300);font-weight:700;">Shift 0 (Standard A=1)</span>
+            <button type="button" class="mini-ctrl" onclick="adjustMatrixPreview(1)">+1</button>
+            <button type="button" class="mini-ctrl" onclick="resetMatrixPreview()">Reset</button>
+          </div>
+        </div>
+        <div id="cipher-matrix" class="cipher-matrix"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SCREEN 1: 2-PLAYER INVESTIGATOR SETUP ==================== -->
+  <main id="setup-screen" class="wrap-setup">
+    <div class="vault-panel">
+      <div class="vault-stripe"></div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <span class="security-badge"><span class="pulse-dot"></span> Vault Breach Alert • Math Year 7-2</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span class="mono" style="font-size:0.75rem;color:var(--text-300);">Quarter 2 Scope: Units 3 &amp; 4</span>
+          <button type="button" class="btn-ghost" onclick="downloadStandaloneHTML()">⬇ Download HTML</button>
+        </div>
+      </div>
+
+      <h1 class="mission-title">The Sabotaged <span>Science &amp; Math Vault</span></h1>
+      <p class="mission-brief">
+        During the <strong>Math Year 7-2 Innovation &amp; Vault Exhibition</strong>, two insiders tampered with the
+        <strong style="color:var(--amber-300);">Quarter 2 Exam Vault</strong> security logs and scrambled the lock telemetry.
+        Your 2-person investigation team must decode both corrupted vault logs before the security seal locks permanently!
+      </p>
+
+      <div class="brief-grid">
+        <div class="brief-card">
+          <h3 style="color:var(--teal-300);">01. TWO-INVESTIGATOR SQUAD</h3>
+          <p>Team up in pairs! Split or collaborate across 14 forensic math clues (7 in Vault Log Alpha, 7 in Vault Log Beta).</p>
+        </div>
+        <div class="brief-card">
+          <h3 style="color:var(--amber-400);">02. NUMBER + CAESAR (-3) CIPHER</h3>
+          <p>Each answer gives a number <span class="mono" style="color:#fff;">1–26</span> (<span class="mono" style="color:var(--amber-300);">A=1, B=2, C=3...</span>). Shift the encrypted letters back by <span class="mono" style="color:var(--teal-300);">-3</span> to uncover each suspect's code.</p>
+        </div>
+        <div class="brief-card">
+          <h3 style="color:var(--emerald-400);">03. 30-MINUTE VAULT LOCKDOWN</h3>
+          <p>Master Unit 3 Proportional Relationships and Unit 4 Percent problems before the 30:00 timer hits zero.</p>
+        </div>
+      </div>
+
+      <div class="squad-box">
+        <div class="squad-top">
+          <h2 style="font-size:1.05rem;font-weight:800;">Assemble Your 2-Investigator Squad (Math Year 7-2)</h2>
+          <button type="button" class="btn-teal" onclick="pickRandomInvestigatorPair()">🎲 Quick Random Pair</button>
+        </div>
+
+        <div class="squad-inputs">
+          <div>
+            <label for="inv-1" class="lbl-mono" style="color:var(--teal-300);">Investigator 1 (Vault Log Alpha)</label>
+            <select id="inv-1" onchange="validateSquad()" style="width:100%;"></select>
+          </div>
+          <div>
+            <label for="inv-2" class="lbl-mono" style="color:var(--amber-400);">Investigator 2 (Vault Log Beta)</label>
+            <select id="inv-2" onchange="validateSquad()" style="width:100%;"></select>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <div>
+            <span class="lbl-mono" style="color:var(--text-200);margin-bottom:0.15rem;">Vault Lockdown Timer</span>
+            <span style="font-size:0.76rem;color:var(--text-400);">Default mission window is 30:00 (adjustable during investigation)</span>
+          </div>
+          <div class="preset-btns">
+            <button type="button" id="preset-20" class="preset-btn" onclick="setTimerPreset(20)">20 Min</button>
+            <button type="button" id="preset-30" class="preset-btn active" onclick="setTimerPreset(30)">30 Min (Default)</button>
+            <button type="button" id="preset-45" class="preset-btn" onclick="setTimerPreset(45)">45 Min</button>
+          </div>
+        </div>
+
+        <p id="squad-warning" class="hidden" style="margin-top:0.75rem;color:var(--crimson-400);font-size:0.8rem;font-weight:700;">
+          Please select two different students from the Math Year 7-2 roster!
+        </p>
+      </div>
+
+      <button type="button" id="launch-btn" class="btn-amber" onclick="launchMission()" style="width:100%;padding:1rem 1.5rem;font-size:1.05rem;">
+        UNLOCK VAULT TELEMETRY &amp; START TIMER →
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN 2: ACTIVE VAULT INVESTIGATION ==================== -->
+  <main id="game-screen" class="wrap-main hidden">
+
+    <!-- Vault Telemetry Board (Alpha & Beta Logs) -->
+    <section class="vault-panel">
+      <div class="section-head">
+        <div>
+          <h2 style="font-size:1.25rem;font-weight:800;">🔐 Vault Telemetry Logs (Alpha &amp; Beta)</h2>
+          <p style="font-size:0.84rem;color:var(--text-300);">
+            Solve each clue (<span class="mono" style="color:var(--amber-300);">1–26</span>) to reveal its encrypted letter (<span class="mono" style="color:#fff;">A=1, C=3...</span>), then shift back by <strong style="color:var(--teal-300);">-3</strong> in the Caesar Decoder to identify each suspect's 7-letter target code.
+          </p>
+        </div>
+        <a href="#warrant-panel" class="btn-crimson" style="text-decoration:none;">
+          ⚖ Submit Final Accusation
+        </a>
+      </div>
+
+      <div class="two-col">
+        <!-- Vault Log Alpha -->
+        <div class="log-board alpha">
+          <div class="log-header">
+            <div>
+              <span class="mono" style="font-size:0.72rem;font-weight:800;color:var(--teal-300);text-transform:uppercase;">Vault Log Alpha • Investigator 1</span>
+              <h3 style="font-size:1rem;font-weight:800;">Suspect #1 Encrypted Telemetry (7 Clues)</h3>
+            </div>
+            <span id="alpha-status" class="mono" style="font-size:0.75rem;padding:0.25rem 0.6rem;border-radius:999px;background:var(--vault-850);border:1px solid var(--border);">0/7 Decoded</span>
+          </div>
+
+          <div id="slots-alpha" class="slots-strip"></div>
+
+          <div class="shift-banner">
+            <div>
+              <strong style="color:var(--teal-300);">Caesar Shift (-3):</strong>
+              <span style="color:var(--text-300);"> Shift each encrypted letter back 3 (e.g., <span class="mono" style="color:#fff;">N → K</span>)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <span class="mono" style="font-size:0.74rem;color:var(--text-400);">Target:</span>
+              <span id="target-alpha" class="target-code-box" style="color:var(--teal-300);">???????</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vault Log Beta -->
+        <div class="log-board beta">
+          <div class="log-header">
+            <div>
+              <span class="mono" style="font-size:0.72rem;font-weight:800;color:var(--amber-400);text-transform:uppercase;">Vault Log Beta • Investigator 2</span>
+              <h3 style="font-size:1rem;font-weight:800;">Suspect #2 Encrypted Telemetry (7 Clues)</h3>
+            </div>
+            <span id="beta-status" class="mono" style="font-size:0.75rem;padding:0.25rem 0.6rem;border-radius:999px;background:var(--vault-850);border:1px solid var(--border);">0/7 Decoded</span>
+          </div>
+
+          <div id="slots-beta" class="slots-strip"></div>
+
+          <div class="shift-banner">
+            <div>
+              <strong style="color:var(--amber-300);">Caesar Shift (-3):</strong>
+              <span style="color:var(--text-300);"> Shift each encrypted letter back 3 (e.g., <span class="mono" style="color:#fff;">D → A</span>)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <span class="mono" style="font-size:0.74rem;color:var(--text-400);">Target:</span>
+              <span id="target-beta" class="target-code-box" style="color:var(--amber-400);">???????</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Log Filter Tabs -->
+    <div class="filter-row">
+      <div class="tab-group">
+        <button type="button" id="tab-ALL" class="log-tab active" onclick="filterClues('ALL')">All Telemetry Clues (14)</button>
+        <button type="button" id="tab-ALPHA" class="log-tab" onclick="filterClues('ALPHA')">Vault Log Alpha: Suspect #1 (7)</button>
+        <button type="button" id="tab-BETA" class="log-tab" onclick="filterClues('BETA')">Vault Log Beta: Suspect #2 (7)</button>
+      </div>
+      <div class="mono" style="font-size:0.76rem;color:var(--text-300);">
+        Scope: <span style="color:var(--teal-300);">Unit 3 Proportional Relationships</span> • <span style="color:var(--amber-300);">Unit 4 Percent</span>
+      </div>
+    </div>
+
+    <!-- 14 Forensic Clue Cards -->
+    <section id="clues-grid" class="clues-grid"></section>
+
+    <!-- Interactive Caesar (-3) Shift Decoder Workbench & Accusation Panel -->
+    <section id="warrant-panel" class="vault-panel">
+      <div class="section-head">
+        <div>
+          <h2 style="font-size:1.2rem;font-weight:800;">⚖ Caesar (-3) Shift Decoder Workbench &amp; Final Accusation</h2>
+          <p style="font-size:0.84rem;color:var(--text-300);">
+            Type or auto-import your 7 encrypted letters below to watch them shift back by <strong style="color:var(--teal-300);">-3</strong> into each suspect's 7-letter code word.
+          </p>
+        </div>
+        <button type="button" class="btn-teal" onclick="autoImportEncryptedLetters()">
+          ↻ Auto-Import Solved Encrypted Letters
+        </button>
+      </div>
+
+      <!-- Interactive Caesar (-3) Workbench -->
+      <div class="two-col" style="margin-bottom:1.25rem;">
+        <div class="squad-box" style="margin-bottom:0;">
+          <label for="wb-alpha-in" class="lbl-mono" style="color:var(--teal-300);">Vault Log Alpha Caesar (-3) Decoder</label>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <input id="wb-alpha-in" type="text" maxlength="7" placeholder="Enter 7 encrypted letters..." oninput="updateDecoderWorkbench()" class="mono" style="flex:1;min-width:165px;text-transform:uppercase;" />
+            <span style="color:var(--text-300);font-weight:700;">→ (-3) →</span>
+            <span id="wb-alpha-out" class="target-code-box" style="color:var(--emerald-400);min-width:112px;text-align:center;">-------</span>
+          </div>
+        </div>
+
+        <div class="squad-box" style="margin-bottom:0;">
+          <label for="wb-beta-in" class="lbl-mono" style="color:var(--amber-400);">Vault Log Beta Caesar (-3) Decoder</label>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <input id="wb-beta-in" type="text" maxlength="7" placeholder="Enter 7 encrypted letters..." oninput="updateDecoderWorkbench()" class="mono" style="flex:1;min-width:165px;text-transform:uppercase;" />
+            <span style="color:var(--text-300);font-weight:700;">→ (-3) →</span>
+            <span id="wb-beta-out" class="target-code-box" style="color:var(--emerald-400);min-width:112px;text-align:center;">-------</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Accusation Warrant -->
+      <div class="warrant-box">
+        <span class="mono" style="font-size:0.74rem;font-weight:800;color:var(--amber-400);text-transform:uppercase;">Vault Security Seal Warrant</span>
+        <h3 style="font-size:1.1rem;font-weight:800;margin-top:0.2rem;">Identify Both Vault Saboteurs</h3>
+        <p style="font-size:0.82rem;color:var(--text-200);margin-top:0.25rem;">
+          Select <strong>Suspect #1</strong> and <strong>Suspect #2</strong> (order does not matter). A false accusation deducts <strong style="color:var(--crimson-400);">2:00</strong> from your timer!
+        </p>
+
+        <div class="warrant-grid">
+          <div>
+            <label for="pick-suspect-1" class="lbl-mono" style="color:var(--teal-300);">Suspect #1 (Vault Log Alpha)</label>
+            <select id="pick-suspect-1" style="width:100%;"></select>
+          </div>
+          <div>
+            <label for="pick-suspect-2" class="lbl-mono" style="color:var(--amber-400);">Suspect #2 (Vault Log Beta)</label>
+            <select id="pick-suspect-2" style="width:100%;"></select>
+          </div>
+        </div>
+
+        <div id="warrant-feedback" class="hidden" style="margin-bottom:0.9rem;padding:0.7rem 0.9rem;border-radius:var(--radius-md);font-size:0.82rem;font-weight:700;"></div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn-crimson" onclick="submitFinalAccusation()" style="padding:0.75rem 1.45rem;font-size:0.92rem;">
+            🔒 Seal Vault &amp; Submit Accusation
+          </button>
+        </div>
+      </div>
+
+      <!-- Math Year 7-2 Class Suspect Reference Roster -->
+      <div style="margin-top:1.35rem;">
+        <h3 style="font-size:0.92rem;font-weight:800;color:var(--text-100);">Math Year 7-2 Suspect Reference Roster (7-Letter Target Codes)</h3>
+        <p style="font-size:0.76rem;color:var(--text-300);">Your 2-investigator squad is cleared. Two of the remaining 10 classmates match the decrypted target codes.</p>
+        <div id="roster-grid" class="suspect-roster"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING DETECTIVE SCRATCHPAD ==================== -->
+  <aside id="scratchpad-drawer" class="floating-pad hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
+      <span class="mono" style="font-size:0.75rem;font-weight:800;color:var(--teal-300);text-transform:uppercase;">Detective Scratchpad &amp; Quick Shift</span>
+      <button type="button" class="mini-ctrl" onclick="toggleScratchpad()">Close</button>
+    </div>
+    <textarea id="pad-notes" rows="5" placeholder="Write your proportions & percent equations here (e.g., 3x + 5x = 32, or 0.15 × 40)..." style="width:100%;font-family:var(--font-mono);font-size:0.78rem;margin-bottom:0.6rem;"></textarea>
+    <div style="background:var(--vault-950);border:1px solid var(--border);border-radius:var(--radius-md);padding:0.6rem;">
+      <div style="font-size:0.72rem;color:var(--text-300);margin-bottom:0.35rem;font-weight:600;">Quick Caesar (-3) Letter Shifter:</div>
+      <div style="display:flex;align-items:center;gap:0.45rem;">
+        <input id="quick-shift-in" type="text" maxlength="10" placeholder="e.g. NDLDDDD" oninput="runQuickShift()" class="mono" style="flex:1;padding:0.4rem 0.6rem;font-size:0.8rem;text-transform:uppercase;" />
+        <span style="color:var(--text-400);">→</span>
+        <span id="quick-shift-out" class="mono" style="font-weight:800;color:var(--emerald-400);min-width:74px;">-------</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== SCREEN 3: MISSION DEBRIEF SUMMARY ==================== -->
+  <main id="end-screen" class="wrap-setup hidden">
+    <div class="vault-panel" style="text-align:center;">
+      <div id="end-stripe" class="vault-stripe"></div>
+
+      <div id="end-pill" class="security-badge" style="background:rgba(52,211,153,0.16);border-color:rgba(52,211,153,0.4);color:var(--emerald-400);">
+        Vault Restored • Saboteurs Caught!
+      </div>
+
+      <h1 id="end-title" class="mission-title" style="margin-top:0.85rem;">Case Closed!</h1>
+      <p id="end-subtitle" class="mission-brief" style="max-width:650px;margin:0 auto 1.5rem;">
+        Brilliant proportional and percent reasoning! Your team unmasked both insiders and secured the Quarter 2 Exam Vault.
+      </p>
+
+      <div class="two-col" style="text-align:left;max-width:740px;margin:0 auto 1.25rem;">
+        <div class="log-board" style="border-color:rgba(45,212,191,0.45);">
+          <span class="mono" style="font-size:0.72rem;font-weight:800;color:var(--teal-300);text-transform:uppercase;">Suspect #1 Identified</span>
+          <div id="final-sus-1" style="font-size:1.05rem;font-weight:800;margin-top:0.25rem;">Name</div>
+          <div id="final-code-1" class="mono" style="font-size:0.78rem;color:var(--teal-300);margin-top:0.25rem;">Encrypted: ------- → Target: -------</div>
+        </div>
+        <div class="log-board" style="border-color:rgba(245,158,11,0.45);">
+          <span class="mono" style="font-size:0.72rem;font-weight:800;color:var(--amber-400);text-transform:uppercase;">Suspect #2 Identified</span>
+          <div id="final-sus-2" style="font-size:1.05rem;font-weight:800;margin-top:0.25rem;">Name</div>
+          <div id="final-code-2" class="mono" style="font-size:0.78rem;color:var(--amber-400);margin-top:0.25rem;">Encrypted: ------- → Target: -------</div>
+        </div>
+      </div>
+
+      <div class="summary-stats" style="max-width:740px;margin:0 auto 1.75rem;">
+        <div class="summary-stat">
+          <div class="s-lbl">Time Taken</div>
+          <div id="stat-time-taken" class="s-val" style="color:var(--amber-400);">12:40</div>
+        </div>
+        <div class="summary-stat">
+          <div class="s-lbl">Clues Solved</div>
+          <div id="stat-clues-solved" class="s-val" style="color:var(--teal-300);">14 / 14</div>
+        </div>
+        <div class="summary-stat">
+          <div class="s-lbl">First-Try Accuracy</div>
+          <div id="stat-accuracy" class="s-val" style="color:var(--emerald-400);">100%</div>
+        </div>
+        <div class="summary-stat">
+          <div class="s-lbl">Vault Score</div>
+          <div id="stat-score" class="s-val" style="color:#fff;">1,400 pts</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+        <button type="button" class="btn-amber" onclick="resetToSetup()" style="padding:0.9rem 1.75rem;font-size:0.98rem;">
+          New Investigation (Randomize Culprits)
+        </button>
+        <button type="button" class="btn-ghost" onclick="downloadStandaloneHTML()" style="padding:0.9rem 1.25rem;">
+          ⬇ Download HTML
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VANILLA JS VAULT ENGINE ==================== -->
+  <script>
+    /**
+     * EXACT 12-STUDENT ROSTER (Math Year 7-2)
+     * 7-letter target codes padded with 'X', encrypted by Caesar Shift (+3).
+     */
+    const YEAR7_STUDENTS = [
+      { id: 'kai',     full: 'Adachi, Kai',                    target: 'KAIXXXX', shifted: 'NDLDDDD' },
+      { id: 'yna',     full: 'Bermundo, Yna (Yna)',            target: 'YNAXXXX', shifted: 'BQDDDDD' },
+      { id: 'chris',   full: 'Lee Jaewon (Chris)',             target: 'CHRISXX', shifted: 'FKULVDD' },
+      { id: 'yulin',   full: 'Chen, Yulin',                    target: 'YULINXX', shifted: 'BXOLQDD' },
+      { id: 'edison',  full: 'Chiong, Edison Zhu En (Edison)', target: 'EDISONX', shifted: 'HGLVRQD' },
+      { id: 'tasman',  full: 'Entri, Tasman Kinyang (Tasman)', target: 'TASMANX', shifted: 'WDVPDQD' },
+      { id: 'zhiyuan', full: 'Guo, Zhiyuan',                   target: 'ZHIYUAN', shifted: 'CKLBXDQ' },
+      { id: 'eddie',   full: 'JI, Nanxi (Eddie)',              target: 'EDDIEXX', shifted: 'HGGMHDD' },
+      { id: 'oliver',  full: 'Jiang, Oliver Yi An',            target: 'OLIVERX', shifted: 'ROLYHUD' },
+      { id: 'jinhong', full: 'Ju, Jinhong',                    target: 'JINHONG', shifted: 'MLQKRQJ' },
+      { id: 'rebecca', full: 'Li, Rebecca (Rebecca)',          target: 'REBECCA', shifted: 'UHEHFFD' },
+      { id: 'yuechen', full: 'Zhao, Yuechen',                  target: 'YUECHEN', shifted: 'BXHFKHQ' }
+    ];
+
+    /**
+     * NON-REPEATING GRADE 7 MATHEMATICS QUESTION BANK (Units 3 & 4, A=1 to Z=26)
+     * Multiple distinct variants (V1-V4) prevent duplicate questions when letters repeat.
+     */
+    const GRADE7_QUESTION_BANK = {
+      1: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Solving Proportions',
+          question: 'Solve the proportion for x:   x / 6 = 4 / 24',
+          hint: 'Cross-multiply: 24x = 24, or simplify 4/24 to 1/6.',
+          answer: 1
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent & Decimal Conversions',
+          question: 'Convert 1% to a decimal, and then multiply that decimal by 100.',
+          hint: '1% = 0.01. Now compute 0.01 × 100.',
+          answer: 1
+        }
+      ],
+      2: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Complex Fraction Unit Rates',
+          question: 'A security robot patrols 3/4 mile in 3/8 hour. Find its unit rate in miles per hour.',
+          hint: 'Divide distance by time: (3/4) ÷ (3/8) = (3/4) × (8/3).',
+          answer: 2
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent of a Quantity',
+          question: 'Find 5% of 40.',
+          hint: 'Convert 5% to 0.05 and multiply: 0.05 × 40.',
+          answer: 2
+        }
+      ],
+      3: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Equations (y = kx)',
+          question: 'A proportional graph passes through the origin (0, 0) and (4, 12). Find the constant of proportionality k.',
+          hint: 'Use k = y / x = 12 / 4.',
+          answer: 3
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Discount Savings',
+          question: 'A $60 museum jacket is discounted by 5%. How many dollars do you save?',
+          hint: 'Calculate 5% of $60: 0.05 × 60.',
+          answer: 3
+        }
+      ],
+      4: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Complex Fraction Unit Rates',
+          question: 'Compute the unit rate:   2 ÷ (1/2)',
+          hint: 'Dividing by 1/2 is the same as multiplying by 2: 2 × 2.',
+          answer: 4
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Percentage a Part Represents',
+          question: 'What percent of 75 is 3?',
+          hint: 'Divide part by whole and multiply by 100: (3 / 75) × 100%.',
+          answer: 4
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Algebraic Ratio Reasoning',
+          question: 'Two vault passcodes are in the ratio 3 : 5. If their sum is 32, what is the ratio multiplier x?',
+          hint: 'Set up the algebraic equation 3x + 5x = 32 → 8x = 32.',
+          answer: 4
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent Increase',
+          question: 'A visitor badge price rises from $50 to $52. Find the percent increase.',
+          hint: 'Percent increase = (Change / Original) × 100% = (2 / 50) × 100%.',
+          answer: 4
+        }
+      ],
+      5: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Tip Calculation',
+          question: 'A cafe meal costs $25. You leave a 20% tip. How many dollars is the tip?',
+          hint: 'Multiply 0.20 × 25 (or find 10% = $2.50 and double it).',
+          answer: 5
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Solving Proportions',
+          question: 'Solve for n:   3 / n = 12 / 20',
+          hint: 'Cross-multiply: 12n = 60, then divide 60 by 12.',
+          answer: 5
+        }
+      ],
+      6: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Proportional Equations (y = kx)',
+          question: 'Given the proportional equation y = 1.5x, find y when x = 4.',
+          hint: 'Substitute x = 4: y = 1.5 × 4.',
+          answer: 6
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent of a Quantity',
+          question: 'Find 15% of 40.',
+          hint: 'Multiply 0.15 × 40 (or 10% of 40 is 4, plus 5% of 40 is 2).',
+          answer: 6
+        }
+      ],
+      7: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Messy Percentages',
+          question: 'Find 3.5% of 200.',
+          hint: 'Convert 3.5% to 0.035 and multiply: 0.035 × 200.',
+          answer: 7
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Ratio Reasoning',
+          question: 'A lab mixture uses reagent A and water in the ratio 2 : 7. For 2 cups of reagent A, how many cups of water are needed?',
+          hint: 'Set up 2 / 7 = 2 / x.',
+          answer: 7
+        }
+      ],
+      8: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Complex Fraction Unit Rates',
+          question: 'A coolant pump fills 4/5 of a tank in 1/10 hour. Find the unit rate in tanks per hour.',
+          hint: 'Compute (4/5) ÷ (1/10) = (4/5) × 10 = 40 / 5.',
+          answer: 8
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Percentage a Part Represents',
+          question: '16 is what percent of 200?',
+          hint: 'Divide 16 by 200: 16 / 200 = 8 / 100 = 8%.',
+          answer: 8
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Algebraic Proportions',
+          question: 'Solve for x:   (x + 2) / 5 = 6 / 3',
+          hint: 'Simplify 6/3 = 2, so (x + 2) / 5 = 2 → x + 2 = 10.',
+          answer: 8
+        }
+      ],
+      9: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Sales Tax',
+          question: 'A microscope lens costs $150 before a 6% sales tax. How many dollars is the sales tax?',
+          hint: 'Multiply 0.06 × 150.',
+          answer: 9
+        }
+      ],
+      10: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent Decrease',
+          question: 'A security camera drops in price from $80 to $72. Find the percent decrease.',
+          hint: 'Decrease = $8. Compute (8 / 80) × 100%.',
+          answer: 10
+        }
+      ],
+      11: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Messy Percentages',
+          question: 'Find 5.5% of 200.',
+          hint: 'Convert 5.5% to 0.055 and multiply: 0.055 × 200.',
+          answer: 11
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Constant of Proportionality',
+          question: 'A proportional line passes through (1, 11) and (3, 33). What is the constant of proportionality k?',
+          hint: 'On a proportional graph, the point (1, k) directly gives k.',
+          answer: 11
+        }
+      ],
+      12: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Algebraic Ratio Problems',
+          question: 'Junior and senior curators are in the ratio 3 : 4. If there are 9 junior curators, how many senior curators are there?',
+          hint: 'Solve 3 / 4 = 9 / g → 3g = 36.',
+          answer: 12
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Finding the Original Whole',
+          question: '30% of a mystery number is 3.6. Find the whole number.',
+          hint: 'Divide the part by the percent decimal: 3.6 ÷ 0.30.',
+          answer: 12
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Unit Rates',
+          question: 'A messenger rides 3 miles in 1/4 hour. Find the unit speed in miles per hour.',
+          hint: 'Compute 3 ÷ (1/4) = 3 × 4.',
+          answer: 12
+        }
+      ],
+      13: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Retail Markup',
+          question: 'A museum gift shop buys a keypad for $10 and marks it up by 30%. What is the new selling price in dollars?',
+          hint: 'Multiply $10 × 1.30 (or add 30% of $10 = $3 to $10).',
+          answer: 13
+        }
+      ],
+      14: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Solving Proportions',
+          question: 'Solve for x:   7 / 9 = x / 18',
+          hint: 'Since 9 × 2 = 18, multiply the numerator 7 × 2.',
+          answer: 14
+        }
+      ],
+      15: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent Increase',
+          question: 'Exhibition attendance increases from 40 guests to 46 guests. Find the percent increase.',
+          hint: 'Increase = 6 guests. Compute (6 / 40) × 100% = 0.15 × 100%.',
+          answer: 15
+        }
+      ],
+      16: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Discount Sale Price',
+          question: 'A $20 science manual is on sale for 20% off. What is the final sale price in dollars?',
+          hint: '20% of $20 is $4. Subtract $20 − $4 (or compute $20 × 0.80).',
+          answer: 16
+        }
+      ],
+      17: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Messy Percentages',
+          question: 'Find 8.5% of 200.',
+          hint: 'Convert 8.5% to 0.085 and multiply: 0.085 × 200.',
+          answer: 17
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Proportional Equations (y = kx)',
+          question: 'Given y = 4.25x, find y when x = 4.',
+          hint: 'Multiply 4.25 × 4 = 16 + 1.',
+          answer: 17
+        }
+      ],
+      18: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Part-to-Whole Ratio Split',
+          question: 'A $45 grant is split between two labs in the ratio 2 : 3. How many dollars is the smaller share?',
+          hint: 'Total parts = 2 + 3 = 5. Smaller share is (2/5) × $45.',
+          answer: 18
+        }
+      ],
+      19: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Percentage a Part Represents',
+          question: 'What percent of 400 is 76?',
+          hint: 'Divide 76 by 400: 76 / 400 = 19 / 100 = 19%.',
+          answer: 19
+        }
+      ],
+      20: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Finding the Whole',
+          question: '45% of the vault storage capacity is 9 crates. What is the total vault capacity in crates?',
+          hint: 'Use Part = Percent × Whole: 9 = 0.45 × W → W = 9 ÷ 0.45.',
+          answer: 20
+        }
+      ],
+      21: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Discount Sale Price',
+          question: 'A $30 field backpack is discounted by 30%. What is the sale price in dollars?',
+          hint: 'Pay 70% of $30: 0.70 × 30.',
+          answer: 21
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Solving Proportions',
+          question: 'Solve for x:   6 / 7 = 18 / x',
+          hint: 'Since 6 × 3 = 18, multiply 7 × 3.',
+          answer: 21
+        }
+      ],
+      22: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Total Price with Tax',
+          question: 'A $20 display timer has a 10% sales tax added. What is the total price in dollars?',
+          hint: '10% of $20 is $2. Add $20 + $2 (or compute $20 × 1.10).',
+          answer: 22
+        },
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Unit Rates',
+          question: 'A plotter prints 5.5 blueprints in 1/4 minute. How many blueprints does it print per minute?',
+          hint: 'Divide 5.5 ÷ (1/4) = 5.5 × 4.',
+          answer: 22
+        }
+      ],
+      23: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Messy Percentages',
+          question: 'Find 11.5% of 200.',
+          hint: 'Convert 11.5% to 0.115 and multiply: 0.115 × 200.',
+          answer: 23
+        }
+      ],
+      24: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Unit Rates',
+          question: 'An inspection drone travels 6 miles in 1/4 hour. Find its unit rate in miles per hour.',
+          hint: 'Compute 6 ÷ (1/4) = 6 × 4.',
+          answer: 24
+        },
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent of a Quantity',
+          question: 'Find 60% of 40.',
+          hint: 'Multiply 0.60 × 40.',
+          answer: 24
+        }
+      ],
+      25: [
+        {
+          unit: 'Unit 4: Percent', topic: 'Percent Increase',
+          question: 'A diagnostic score rises from 60 points to 75 points. What is the percent increase?',
+          hint: 'Increase = 15 points. Compute (15 / 60) × 100% = (1/4) × 100%.',
+          answer: 25
+        }
+      ],
+      26: [
+        {
+          unit: 'Unit 3: Proportional Relationships', topic: 'Proportional Equations (y = kx)',
+          question: 'A proportional equation is y = 6.5x. Find y when x = 4.',
+          hint: 'Multiply 6.5 × 4 = 24 + 2.',
+          answer: 26
+        }
+      ]
+    };
+
+    // ==================== VAULT MISSION STATE ====================
+    const missionState = {
+      inv1: null,
+      inv2: null,
+      suspect1: null,
+      suspect2: null,
+      clues: [],
+      presetMinutes: 30,
+      initialSeconds: 1800,
+      secondsRemaining: 1800,
+      timerId: null,
+      isPaused: false,
+      matrixShiftPreview: 0,
+      hintsUsed: 0,
+      wrongAttempts: 0
+    };
+
+    // ==================== INITIALIZATION ====================
+    window.onload = function () {
+      populateInvestigatorSelectors();
+      renderCipherMatrix();
+    };
+
+    function populateInvestigatorSelectors() {
+      const s1 = document.getElementById('inv-1');
+      const s2 = document.getElementById('inv-2');
+      s1.innerHTML = '';
+      s2.innerHTML = '';
+
+      YEAR7_STUDENTS.forEach(st => {
+        s1.add(new Option(st.full, st.id));
+        s2.add(new Option(st.full, st.id));
+      });
+
+      s1.selectedIndex = 0;
+      s2.selectedIndex = 1;
+      validateSquad();
+    }
+
+    function pickRandomInvestigatorPair() {
+      const idx = YEAR7_STUDENTS.map((_, i) => i);
+      shuffleArray(idx);
+      document.getElementById('inv-1').selectedIndex = idx[0];
+      document.getElementById('inv-2').selectedIndex = idx[1];
+      validateSquad();
+    }
+
+    function validateSquad() {
+      const id1 = document.getElementById('inv-1').value;
+      const id2 = document.getElementById('inv-2').value;
+      const warn = document.getElementById('squad-warning');
+      const btn = document.getElementById('launch-btn');
+
+      if (id1 === id2) {
+        warn.classList.remove('hidden');
+        btn.disabled = true;
+      } else {
+        warn.classList.add('hidden');
+        btn.disabled = false;
+      }
+    }
+
+    function setTimerPreset(mins) {
+      missionState.presetMinutes = mins;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      const active = document.getElementById(`preset-${mins}`);
+      if (active) active.classList.add('active');
+    }
+
+    // ==================== CIPHER & CAESAR SHIFT HELPERS ====================
+    function charToNum(ch) {
+      return ch.toUpperCase().charCodeAt(0) - 64; // A=1 .. Z=26
+    }
+
+    function numToChar(num) {
+      const mod = (((num - 1) % 26) + 26) % 26 + 1;
+      return String.fromCharCode(64 + mod);
+    }
+
+    function shiftChar(ch, delta) {
+      return numToChar(charToNum(ch) + delta);
+    }
+
+    function caesarDecodeBack3(str) {
+      return str
+        .replace(/[^A-Za-z]/g, '')
+        .toUpperCase()
+        .split('')
+        .map(ch => shiftChar(ch, -3))
+        .join('');
+    }
+
+    function renderCipherMatrix() {
+      const grid = document.getElementById('cipher-matrix');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 26; i++) {
+        const ch = numToChar(i + missionState.matrixShiftPreview);
+        const isC = (i === 3 && missionState.matrixShiftPreview === 0);
+        const cell = document.createElement('div');
+        cell.className = `matrix-cell ${isC ? 'c-highlight' : ''}`;
+        cell.innerHTML = `<div class="m-num">${i}</div><div class="m-let">${ch}</div>`;
+        grid.appendChild(cell);
+      }
+      const lbl = document.getElementById('matrix-shift-label');
+      if (missionState.matrixShiftPreview === 0) {
+        lbl.textContent = 'Shift 0 (Standard A=1, C=3)';
+      } else {
+        const sign = missionState.matrixShiftPreview > 0 ? '+' : '';
+        lbl.textContent = `Shift ${sign}${missionState.matrixShiftPreview}`;
+      }
+    }
+
+    function adjustMatrixPreview(delta) {
+      missionState.matrixShiftPreview = (missionState.matrixShiftPreview + delta) % 26;
+      renderCipherMatrix();
+    }
+
+    function resetMatrixPreview() {
+      missionState.matrixShiftPreview = 0;
+      renderCipherMatrix();
+    }
+
+    function toggleCipherDrawer() {
+      document.getElementById('cipher-drawer').classList.toggle('hidden');
+    }
+
+    function toggleScratchpad() {
+      document.getElementById('scratchpad-drawer').classList.toggle('hidden');
+    }
+
+    function runQuickShift() {
+      const raw = document.getElementById('quick-shift-in').value.replace(/[^A-Za-z]/g, '').toUpperCase();
+      document.getElementById('quick-shift-out').textContent = raw ? caesarDecodeBack3(raw) : '-------';
+    }
+
+    // ==================== LAUNCH MISSION ====================
+    function launchMission() {
+      const id1 = document.getElementById('inv-1').value;
+      const id2 = document.getElementById('inv-2').value;
+      if (id1 === id2) return;
+
+      missionState.inv1 = YEAR7_STUDENTS.find(s => s.id === id1);
+      missionState.inv2 = YEAR7_STUDENTS.find(s => s.id === id2);
+
+      // Randomly select 2 distinct culprits from the remaining 10 students
+      const candidatePool = YEAR7_STUDENTS.filter(s => s.id !== id1 && s.id !== id2);
+      shuffleArray(candidatePool);
+      missionState.suspect1 = candidatePool[0];
+      missionState.suspect2 = candidatePool[1];
+
+      // Assign 14 non-repeating Grade 7 math clues (7 for Alpha, 7 for Beta)
+      missionState.clues = [];
+      const letterUsageCount = {};
+
+      function buildLogClues(suspect, logKey, prefixLabel) {
+        const encryptedChars = suspect.shifted.split('');
+        const targetChars = suspect.target.split('');
+
+        encryptedChars.forEach((encChar, idx) => {
+          const val = charToNum(encChar);
+          const pool = GRADE7_QUESTION_BANK[val];
+          const usedIdx = letterUsageCount[val] || 0;
+          letterUsageCount[val] = usedIdx + 1;
+
+          const variant = pool[usedIdx % pool.length];
+          missionState.clues.push({
+            id: `${prefixLabel}-${idx + 1}`,
+            log: logKey,
+            slotIndex: idx,
+            encryptedLetter: encChar,
+            targetLetter: targetChars[idx],
+            unit: variant.unit,
+            topic: variant.topic,
+            question: variant.question,
+            hint: variant.hint,
+            answer: variant.answer,
+            solved: false,
+            hintOpened: false,
+            hadWrongAttempt: false
+          });
+        });
+      }
+
+      buildLogClues(missionState.suspect1, 'ALPHA', 'A');
+      buildLogClues(missionState.suspect2, 'BETA', 'B');
+
+      // Reset timer and counters
+      missionState.initialSeconds = missionState.presetMinutes * 60;
+      missionState.secondsRemaining = missionState.initialSeconds;
+      missionState.isPaused = false;
+      missionState.hintsUsed = 0;
+      missionState.wrongAttempts = 0;
+
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('end-screen').classList.add('hidden');
+      document.getElementById('vault-header').classList.remove('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+
+      document.getElementById('header-squad-label').textContent =
+        `${missionState.inv1.target.replace(/X+$/, '')} & ${missionState.inv2.target.replace(/X+$/, '')}`;
+
+      document.getElementById('wb-alpha-in').value = '';
+      document.getElementById('wb-beta-in').value = '';
+      document.getElementById('wb-alpha-out').textContent = '-------';
+      document.getElementById('wb-beta-out').textContent = '-------';
+      document.getElementById('warrant-feedback').classList.add('hidden');
+
+      populateSuspectDropdowns();
+      renderTelemetryBoards();
+      filterClues('ALL');
+      renderRosterReference();
+      updateTelemetryProgress();
+      startCountdown();
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    // ==================== COUNTDOWN TIMER ENGINE ====================
+    function startCountdown() {
+      clearInterval(missionState.timerId);
+      renderTimerReadout();
+      missionState.timerId = setInterval(() => {
+        if (missionState.isPaused) return;
+        missionState.secondsRemaining--;
+        renderTimerReadout();
+        if (missionState.secondsRemaining <= 0) {
+          clearInterval(missionState.timerId);
+          finishMission(false, 'The vault lockdown timer reached 00:00! Review the decoded logs below and try another round.');
+        }
+      }, 1000);
+    }
+
+    function adjustTimerSeconds(delta) {
+      missionState.secondsRemaining = Math.max(60, missionState.secondsRemaining + delta);
+      renderTimerReadout();
+    }
+
+    function renderTimerReadout() {
+      const secs = Math.max(0, missionState.secondsRemaining);
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      document.getElementById('timer-readout').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+      const mod = document.getElementById('timer-module');
+      if (secs <= 180) {
+        mod.classList.add('urgent');
+      } else {
+        mod.classList.remove('urgent');
+      }
+    }
+
+    function togglePause() {
+      missionState.isPaused = !missionState.isPaused;
+      document.getElementById('pause-btn').textContent = missionState.isPaused ? '▶' : 'II';
+    }
+
+    // ==================== TELEMETRY LOGS & CLUE CARDS ====================
+    function renderTelemetryBoards() {
+      renderSingleLogBoard('ALPHA', 'slots-alpha', 'target-alpha', 'unlocked-alpha');
+      renderSingleLogBoard('BETA', 'slots-beta', 'target-beta', 'unlocked-beta');
+    }
+
+    function renderSingleLogBoard(logKey, slotsId, targetId, unlockedClass) {
+      const container = document.getElementById(slotsId);
+      container.innerHTML = '';
+      const logClues = missionState.clues.filter(c => c.log === logKey);
+
+      let decodedWord = '';
+      logClues.forEach(clue => {
+        const slot = document.createElement('div');
+        if (clue.solved) {
+          decodedWord += clue.targetLetter;
+          slot.className = `telemetry-slot ${unlockedClass}`;
+          slot.innerHTML = `
+            <span class="slot-meta">${clue.answer}→${clue.encryptedLetter}</span>
+            <span class="slot-char">${clue.targetLetter}</span>
+          `;
+        } else {
+          decodedWord += '?';
+          slot.className = 'telemetry-slot';
+          slot.innerHTML = `
+            <span class="slot-meta">${clue.id}</span>
+            <span class="slot-char" style="color:var(--text-500);">?</span>
+          `;
+        }
+        container.appendChild(slot);
+      });
+
+      document.getElementById(targetId).textContent = decodedWord;
+    }
+
+    let activeLogFilter = 'ALL';
+
+    function filterClues(filterKey) {
+      activeLogFilter = filterKey;
+      document.querySelectorAll('.log-tab').forEach(t => t.classList.remove('active'));
+      const btn = document.getElementById(`tab-${filterKey}`);
+      if (btn) btn.classList.add('active');
+      renderClueCards(filterKey);
+    }
+
+    function renderClueCards(filterKey) {
+      const grid = document.getElementById('clues-grid');
+      grid.innerHTML = '';
+
+      const items = filterKey === 'ALL'
+        ? missionState.clues
+        : missionState.clues.filter(c => c.log === filterKey);
+
+      items.forEach(clue => {
+        const isAlpha = clue.log === 'ALPHA';
+        const card = document.createElement('article');
+        card.className = `clue-card ${clue.solved ? 'solved' : ''}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="clue-top" style="margin-bottom:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span class="${isAlpha ? 'badge-alpha' : 'badge-beta'}">Log ${clue.id}</span>
+                <span style="font-size:0.76rem;font-weight:700;color:var(--text-300);">${clue.unit}</span>
+              </div>
+              <span class="skill-chip">${clue.topic}</span>
+            </div>
+
+            <p class="clue-prompt">${clue.question}</p>
+
+            <div id="hint-${clue.id}" class="forensic-hint ${clue.hintOpened ? '' : 'hidden'}" style="margin-top:0.75rem;">
+              <strong style="color:#fff;">Forensic Hint:</strong> ${clue.hint}
+            </div>
+          </div>
+
+          ${
+            clue.solved
+              ? `<div class="clue-actions" style="justify-content:space-between;border-top-color:rgba(52,211,153,0.3);">
+                  <span style="color:var(--emerald-400);font-size:0.84rem;font-weight:800;">
+                    ✓ Decoded! Value = <span class="mono" style="color:#fff;">${clue.answer}</span>
+                  </span>
+                  <span class="mono" style="font-size:0.78rem;background:var(--vault-950);padding:0.3rem 0.6rem;border-radius:8px;border:1px solid rgba(52,211,153,0.38);">
+                    Encrypted: <strong style="color:var(--amber-300);">${clue.encryptedLetter}</strong> → Shift (-3): <strong style="color:var(--emerald-400);">${clue.targetLetter}</strong>
+                  </span>
+                </div>`
+              : `<div>
+                  <div class="clue-actions">
+                    <input
+                      id="ans-${clue.id}"
+                      type="number"
+                      min="1"
+                      max="26"
+                      placeholder="1–26"
+                      class="ans-input"
+                      onkeydown="if(event.key==='Enter') verifyClueInput('${clue.id}')"
+                    />
+                    <button type="button" class="btn-amber" onclick="verifyClueInput('${clue.id}')" style="padding:0.5rem 0.95rem;font-size:0.82rem;">
+                      Verify
+                    </button>
+                    <button type="button" class="btn-teal" onclick="toggleClueHint('${clue.id}')" style="margin-left:auto;">
+                      💡 Forensic Hint
+                    </button>
+                  </div>
+                  <p id="err-${clue.id}" class="hidden" style="margin-top:0.45rem;color:var(--crimson-400);font-size:0.78rem;font-weight:700;"></p>
+                </div>`
+          }
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleClueHint(clueId) {
+      const clue = missionState.clues.find(c => c.id === clueId);
+      if (!clue) return;
+      if (!clue.hintOpened) {
+        clue.hintOpened = true;
+        missionState.hintsUsed++;
+      }
+      document.getElementById(`hint-${clueId}`).classList.toggle('hidden');
+    }
+
+    function verifyClueInput(clueId) {
+      const clue = missionState.clues.find(c => c.id === clueId);
+      if (!clue || clue.solved) return;
+
+      const input = document.getElementById(`ans-${clueId}`);
+      const err = document.getElementById(`err-${clueId}`);
+      const numVal = parseInt(input.value, 10);
+
+      if (isNaN(numVal) || numVal < 1 || numVal > 26) {
+        err.textContent = 'Enter a whole number between 1 and 26 (A=1 to Z=26).';
+        err.classList.remove('hidden');
+        input.classList.add('err');
+        return;
+      }
+
+      if (numVal === clue.answer) {
+        clue.solved = true;
+        renderTelemetryBoards();
+        renderClueCards(activeLogFilter);
+        updateTelemetryProgress();
+        autoImportEncryptedLetters();
+      } else {
+        clue.hadWrongAttempt = true;
+        missionState.wrongAttempts++;
+        err.textContent = `Value ${numVal} does not unlock telemetry slot ${clue.id}. Check your calculation or open the Forensic Hint!`;
+        err.classList.remove('hidden');
+        input.classList.add('err');
+      }
+    }
+
+    function updateTelemetryProgress() {
+      const total = missionState.clues.filter(c => c.solved).length;
+      const alphaCount = missionState.clues.filter(c => c.log === 'ALPHA' && c.solved).length;
+      const betaCount = missionState.clues.filter(c => c.log === 'BETA' && c.solved).length;
+
+      document.getElementById('header-progress').textContent = `${total} / 14`;
+      document.getElementById('alpha-status').textContent = `${alphaCount}/7 Decoded`;
+      document.getElementById('beta-status').textContent = `${betaCount}/7 Decoded`;
+    }
+
+    // ==================== CAESAR WORKBENCH & ACCUSATION ====================
+    function autoImportEncryptedLetters() {
+      const encAlpha = missionState.clues
+        .filter(c => c.log === 'ALPHA')
+        .map(c => (c.solved ? c.encryptedLetter : '?'))
+        .join('');
+      const encBeta = missionState.clues
+        .filter(c => c.log === 'BETA')
+        .map(c => (c.solved ? c.encryptedLetter : '?'))
+        .join('');
+
+      document.getElementById('wb-alpha-in').value = encAlpha;
+      document.getElementById('wb-beta-in').value = encBeta;
+      updateDecoderWorkbench();
+    }
+
+    function updateDecoderWorkbench() {
+      const rawA = document.getElementById('wb-alpha-in').value.toUpperCase();
+      const rawB = document.getElementById('wb-beta-in').value.toUpperCase();
+
+      const decodeMasked = str =>
+        str
+          .split('')
+          .map(ch => (/[A-Z]/.test(ch) ? shiftChar(ch, -3) : '?'))
+          .join('');
+
+      document.getElementById('wb-alpha-out').textContent = rawA ? decodeMasked(rawA) : '-------';
+      document.getElementById('wb-beta-out').textContent = rawB ? decodeMasked(rawB) : '-------';
+    }
+
+    function populateSuspectDropdowns() {
+      const s1 = document.getElementById('pick-suspect-1');
+      const s2 = document.getElementById('pick-suspect-2');
+      s1.innerHTML = '<option value="">-- Select Suspect #1 --</option>';
+      s2.innerHTML = '<option value="">-- Select Suspect #2 --</option>';
+
+      const suspects = YEAR7_STUDENTS.filter(s => s.id !== missionState.inv1.id && s.id !== missionState.inv2.id);
+      suspects.forEach(s => {
+        const label = `${s.full}  [Code: ${s.target}]`;
+        s1.add(new Option(label, s.id));
+        s2.add(new Option(label, s.id));
+      });
+    }
+
+    function renderRosterReference() {
+      const grid = document.getElementById('roster-grid');
+      grid.innerHTML = '';
+
+      YEAR7_STUDENTS.forEach(st => {
+        const isInv = st.id === missionState.inv1.id || st.id === missionState.inv2.id;
+        const card = document.createElement('div');
+        card.className = `roster-card ${isInv ? 'cleared' : ''}`;
+        card.innerHTML = `
+          <div class="mono" style="font-weight:800;color:${isInv ? 'var(--emerald-400)' : 'var(--teal-300)'};">
+            ${st.target} ${isInv ? '(CLEARED)' : ''}
+          </div>
+          <div style="color:var(--text-300);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0.15rem;">
+            ${st.full}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function submitFinalAccusation() {
+      const pick1 = document.getElementById('pick-suspect-1').value;
+      const pick2 = document.getElementById('pick-suspect-2').value;
+      const fb = document.getElementById('warrant-feedback');
+
+      if (!pick1 || !pick2) {
+        fb.textContent = 'Please select both Suspect #1 and Suspect #2 before sealing the vault warrant.';
+        fb.style.background = 'rgba(245, 158, 11, 0.16)';
+        fb.style.border = '1px solid rgba(245, 158, 11, 0.42)';
+        fb.style.color = 'var(--amber-300)';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      if (pick1 === pick2) {
+        fb.textContent = 'Suspect #1 and Suspect #2 must be two different classmates!';
+        fb.style.background = 'rgba(245, 158, 11, 0.16)';
+        fb.style.border = '1px solid rgba(245, 158, 11, 0.42)';
+        fb.style.color = 'var(--amber-300)';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const picks = [pick1, pick2];
+      const matched = picks.includes(missionState.suspect1.id) && picks.includes(missionState.suspect2.id);
+
+      if (matched) {
+        clearInterval(missionState.timerId);
+        finishMission(
+          true,
+          `Investigators ${missionState.inv1.full} and ${missionState.inv2.full} decoded the vault telemetry and apprehended both saboteurs!`
+        );
+      } else {
+        missionState.wrongAttempts++;
+        missionState.secondsRemaining = Math.max(0, missionState.secondsRemaining - 120);
+        renderTimerReadout();
+        fb.textContent = 'Incorrect warrant! (−2:00 penalty applied). Verify your Caesar (-3) shifted target codes in the decoder above.';
+        fb.style.background = 'rgba(239, 68, 68, 0.16)';
+        fb.style.border = '1px solid rgba(239, 68, 68, 0.42)';
+        fb.style.color = 'var(--crimson-400)';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    // ==================== MISSION SUMMARY & RESET ====================
+    function finishMission(isVictory, subtitleText) {
+      document.getElementById('vault-header').classList.add('hidden');
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('scratchpad-drawer').classList.add('hidden');
+      document.getElementById('end-screen').classList.remove('hidden');
+
+      const stripe = document.getElementById('end-stripe');
+      const pill = document.getElementById('end-pill');
+      const title = document.getElementById('end-title');
+
+      if (isVictory) {
+        stripe.style.background = 'linear-gradient(90deg, var(--teal-400), var(--emerald-400))';
+        pill.style.background = 'rgba(52,211,153,0.16)';
+        pill.style.borderColor = 'rgba(52,211,153,0.4)';
+        pill.style.color = 'var(--emerald-400)';
+        pill.textContent = 'Vault Restored • Saboteurs Caught!';
+        title.textContent = 'Case Closed!';
+      } else {
+        stripe.style.background = 'var(--crimson-500)';
+        pill.style.background = 'rgba(239,68,68,0.16)';
+        pill.style.borderColor = 'rgba(239,68,68,0.4)';
+        pill.style.color = 'var(--crimson-400)';
+        pill.textContent = 'Vault Lockdown • Time Expired';
+        title.textContent = 'Lockdown Activated!';
+      }
+
+      document.getElementById('end-subtitle').textContent = subtitleText;
+      document.getElementById('final-sus-1').textContent = missionState.suspect1.full;
+      document.getElementById('final-code-1').textContent =
+        `Encrypted: ${missionState.suspect1.shifted} → (-3) Target: ${missionState.suspect1.target}`;
+
+      document.getElementById('final-sus-2').textContent = missionState.suspect2.full;
+      document.getElementById('final-code-2').textContent =
+        `Encrypted: ${missionState.suspect2.shifted} → (-3) Target: ${missionState.suspect2.target}`;
+
+      const elapsed = Math.max(0, missionState.initialSeconds - missionState.secondsRemaining);
+      const em = Math.floor(elapsed / 60);
+      const es = elapsed % 60;
+      document.getElementById('stat-time-taken').textContent = `${String(em).padStart(2, '0')}:${String(es).padStart(2, '0')}`;
+
+      const solvedCount = missionState.clues.filter(c => c.solved).length;
+      document.getElementById('stat-clues-solved').textContent = `${solvedCount} / 14`;
+
+      const firstTryCount = missionState.clues.filter(c => c.solved && !c.hadWrongAttempt).length;
+      const accuracyPct = solvedCount > 0 ? Math.round((firstTryCount / solvedCount) * 100) : 0;
+      document.getElementById('stat-accuracy').textContent = `${accuracyPct}%`;
+
+      const baseScore = solvedCount * 100;
+      const timeBonus = isVictory ? Math.floor(missionState.secondsRemaining / 10) : 0;
+      const penalty = missionState.hintsUsed * 25 + missionState.wrongAttempts * 30;
+      const totalScore = Math.max(0, baseScore + timeBonus - penalty);
+      document.getElementById('stat-score').textContent = `${totalScore.toLocaleString()} pts`;
+    }
+
+    function resetToSetup() {
+      clearInterval(missionState.timerId);
+      document.getElementById('end-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('vault-header').classList.add('hidden');
+      document.getElementById('setup-screen').classList.remove('hidden');
+    }
+
+    // ==================== STANDALONE OFFLINE HTML DOWNLOAD ====================
+    function downloadStandaloneHTML() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Math-Year-7-2-Sabotaged-Vault.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
