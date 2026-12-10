@@ -4,656 +4,1442 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Math Year 8-1: The Midnight Exam Heist</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            noir: {
-              950: '#070b14',
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
+    /* ==================== SELF-CONTAINED DESIGN TOKENS & RESET ==================== */
+    :root {
+      --bg-950: #070b14;
+      --bg-900: #0f172a;
+      --bg-850: #151f34;
+      --bg-800: #1e293b;
+      --bg-700: #334155;
+      --border: #273449;
+      --border-light: #3b4d6b;
+      --text-100: #f8fafc;
+      --text-200: #e2e8f0;
+      --text-300: #cbd5e1;
+      --text-400: #94a3b8;
+      --text-500: #64748b;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-300: #fcd34d;
+      --sky-500: #0ea5e9;
+      --sky-400: #38bdf8;
+      --sky-300: #7dd3fc;
+      --emerald-500: #10b981;
+      --emerald-400: #34d399;
+      --red-600: #dc2626;
+      --red-500: #ef4444;
+      --red-400: #f87171;
+      --purple-400: #c084fc;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-2xl: 24px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #070b14;
-      color: #f8fafc;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.07) 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.06) 0%, transparent 40%);
+      font-family: var(--font-sans);
+      background-color: var(--bg-950);
+      color: var(--text-100);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(56, 189, 248, 0.07) 0%, transparent 42%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      -webkit-font-smoothing: antialiased;
     }
-    .blueprint-grid {
-      background-size: 28px 28px;
-      background-image: 
-        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-    }
-    @keyframes pulse-urgent {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.75; transform: scale(1.03); }
-    }
-    .timer-urgent {
-      animation: pulse-urgent 1s infinite;
-    }
-    /* Custom scrollbar */
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg-900); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-700); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* ==================== BUTTONS & INPUTS ==================== */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber-500), var(--amber-400));
+      color: var(--bg-950);
+      font-weight: 800;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-800);
+      color: var(--text-200);
+      border-color: var(--border-light);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-secondary:hover { background: #283549; border-color: var(--amber-400); }
+
+    .btn-danger {
+      background: var(--red-600);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+    }
+    .btn-danger:hover { background: var(--red-500); }
+
+    select, input[type="number"], input[type="text"], textarea {
+      font-family: inherit;
+      background: var(--bg-850);
+      color: var(--text-100);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--amber-400);
+    }
+
+    /* ==================== STICKY TOP COMMAND BAR ==================== */
+    header.top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand-group { display: flex; align-items: center; gap: 0.75rem; }
+    .badge-81 {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--amber-400);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .case-meta {
+      font-size: 0.75rem;
+      color: var(--text-300);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .case-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--amber-400);
+      text-transform: uppercase;
+    }
+    .app-title-sm { font-size: 0.98rem; font-weight: 800; color: #fff; }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .stat-pill {
+      background: var(--bg-800);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: var(--text-400);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .stat-pill strong { font-family: var(--font-mono); color: var(--emerald-400); font-size: 0.88rem; }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-950);
+      border: 2px solid rgba(245, 158, 11, 0.5);
+      padding: 0.35rem 0.75rem;
+      border-radius: 12px;
+    }
+    .timer-box.warning {
+      border-color: var(--amber-400);
+      background: rgba(120, 53, 15, 0.35);
+    }
+    .timer-box.urgent {
+      border-color: var(--red-500);
+      background: rgba(127, 29, 29, 0.45);
+      animation: pulseUrgent 1s infinite;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .timer-text {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--amber-400);
+      letter-spacing: 0.05em;
+    }
+    .timer-box.urgent .timer-text { color: var(--red-400); }
+    .pause-btn {
+      background: var(--bg-800);
+      color: var(--text-200);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* ==================== COLLAPSIBLE REFERENCE DRAWER ==================== */
+    .cipher-drawer {
+      border-top: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.96);
+      padding: 0.85rem 1rem;
+    }
+    .cipher-drawer-inner { max-width: 1280px; margin: 0 auto; }
+    .cipher-drawer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .cipher-grid {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 0.3rem;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    @media (min-width: 900px) {
+      .cipher-grid { grid-template-columns: repeat(26, minmax(0, 1fr)); }
+    }
+    .cipher-cell {
+      background: var(--bg-900);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.25rem 0.1rem;
+    }
+    .cipher-cell.highlight-c {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-400);
+      color: var(--amber-300);
+    }
+    .cipher-cell .num { font-size: 0.65rem; color: var(--text-400); }
+    .cipher-cell .let { font-size: 0.8rem; font-weight: 800; }
+
+    /* ==================== CONTAINERS & CARDS ==================== */
+    .container-narrow { max-width: 920px; margin: 0 auto; padding: 2rem 1rem; }
+    .container-wide { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .panel {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) { .panel { padding: 2rem; } }
+
+    .accent-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--amber-500), var(--sky-400), var(--emerald-400));
+    }
+
+    /* ==================== SETUP SCREEN ==================== */
+    .pill-urgent {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--red-400);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .dot-ping {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--red-500);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0.9rem 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-title span { color: var(--amber-400); }
+    .hero-desc { color: var(--text-300); font-size: 1rem; margin-bottom: 1.5rem; }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .rule-card {
+      background: var(--bg-850);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+    }
+    .rule-card h3 { font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 0.35rem; }
+    .rule-card p { font-size: 0.8rem; color: var(--text-300); }
+
+    .setup-box {
+      background: var(--bg-950);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .setup-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+    .duration-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .dur-group { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .dur-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-800);
+      color: var(--text-300);
+      border-color: var(--border-light);
+    }
+    .dur-btn.active {
+      background: var(--amber-500);
+      color: var(--bg-950);
+      border-color: var(--amber-400);
+    }
+
+    /* ==================== EVIDENCE BOARD & WORKBENCH ==================== */
+    .board-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 960px) {
+      .dossier-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .dossier-card {
+      background: var(--bg-950);
+      border-radius: var(--radius-xl);
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+    }
+    .dossier-card.dossier-a { border-color: rgba(245, 158, 11, 0.38); }
+    .dossier-card.dossier-b { border-color: rgba(56, 189, 248, 0.38); }
+
+    .dossier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .letter-slot {
+      width: 48px;
+      height: 60px;
+      border-radius: 11px;
+      background: var(--bg-900);
+      border: 1px dashed var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-slot.solved-a {
+      border-style: solid;
+      border-color: var(--amber-400);
+      background: rgba(245, 158, 11, 0.16);
+    }
+    .letter-slot.solved-b {
+      border-style: solid;
+      border-color: var(--sky-400);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .slot-sub { font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-400); }
+    .slot-main { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; color: #fff; }
+
+    .caesar-strip {
+      background: var(--bg-900);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+    }
+    .decoded-pill {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--bg-950);
+      border: 1px solid var(--border-light);
+    }
+
+    /* ==================== FILTER TABS & CLUE CARDS ==================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-tab {
+      padding: 0.5rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-800);
+      color: var(--text-300);
+      border-color: var(--border);
+    }
+    .filter-tab.active {
+      background: var(--amber-500);
+      color: var(--bg-950);
+      border-color: var(--amber-400);
+    }
+
+    .clues-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+    @media (min-width: 820px) {
+      .clues-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .clue-card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    .clue-card.solved {
+      background: rgba(6, 78, 59, 0.24);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .clue-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .clue-id-badge {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+    }
+    .clue-id-a { background: rgba(245, 158, 11, 0.16); color: var(--amber-400); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .clue-id-b { background: rgba(56, 189, 248, 0.16); color: var(--sky-400); border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .topic-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 7px;
+      background: var(--bg-800);
+      color: var(--text-300);
+      border: 1px solid var(--border);
+    }
+    .clue-question {
+      font-size: 0.96rem;
+      color: var(--text-100);
+      font-weight: 500;
+      line-height: 1.55;
+    }
+    .hint-box {
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--sky-300);
+    }
+    .clue-footer {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .clue-input {
+      width: 125px;
+      font-family: var(--font-mono);
+      padding: 0.48rem 0.7rem;
+      font-size: 0.9rem;
+    }
+    .clue-input.error { border-color: var(--red-500); }
+
+    /* ==================== ACCUSATION PANEL & ROSTER ==================== */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    .roster-item {
+      background: var(--bg-950);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.76rem;
+    }
+    .roster-item.cleared {
+      background: rgba(6, 78, 59, 0.25);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .accusation-box {
+      background: var(--bg-950);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+    }
+    .accusation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    /* ==================== FLOATING WORKBENCH & SCRATCHPAD ==================== */
+    .floating-drawer {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 50;
+      width: min(390px, calc(100vw - 2rem));
+      background: var(--bg-900);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==================== END SCREEN ==================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .stat-card {
+      background: var(--bg-850);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+    }
+    .stat-card .lbl { font-size: 0.75rem; color: var(--text-400); }
+    .stat-card .val { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 800; margin-top: 0.25rem; }
   </style>
 </head>
-<body class="min-h-screen blueprint-grid font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body>
 
   <!-- ==================== STICKY TOP COMMAND BAR ==================== -->
-  <header id="top-bar" class="hidden sticky top-0 z-40 bg-noir-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Case Title & Team Info -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 font-mono font-extrabold text-lg shadow-inner">
-          8-1
-        </div>
+  <header id="top-bar" class="top-bar hidden">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <div class="badge-81">8-1</div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Case #2027-Q2</span>
-            <span class="text-slate-600">•</span>
-            <span id="header-team-names" class="text-xs sm:text-sm font-semibold text-slate-200 truncate max-w-[200px] sm:max-w-xs">Detectives</span>
+          <div class="case-meta">
+            <span class="case-tag">Case #2027-Q2</span>
+            <span>•</span>
+            <span id="header-team-names">Detectives</span>
           </div>
-          <h1 class="text-sm sm:text-base font-extrabold text-white tracking-tight">The Midnight Exam Heist</h1>
+          <div class="app-title-sm">The Midnight Exam Heist</div>
         </div>
       </div>
 
-      <!-- Progress & Tools -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Clues Decoded Counter -->
-        <div class="hidden md:flex items-center gap-2 bg-noir-800 border border-slate-700/80 px-3 py-1.5 rounded-xl">
-          <span class="text-xs text-slate-400">Clues Decoded:</span>
-          <span id="header-progress" class="font-mono font-bold text-emerald-400 text-sm">0 / 14</span>
+      <div class="toolbar-actions">
+        <div class="stat-pill">
+          <span>Clues:</span>
+          <strong id="header-progress">0 / 14</strong>
         </div>
 
-        <!-- Cipher Key Toggle Button -->
-        <button onclick="toggleCipherDrawer()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-semibold text-amber-300 flex items-center gap-1.5 transition shadow">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-          <span>Cipher Key (C=3)</span>
+        <button type="button" class="btn-secondary" onclick="toggleCipherDrawer()">
+          <span>🔑 Cipher Key (C=3)</span>
         </button>
 
-        <!-- Scratchpad Toggle -->
-        <button onclick="toggleScratchpad()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-semibold text-sky-300 flex items-center gap-1.5 transition shadow">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-          <span class="hidden sm:inline">Notes</span>
+        <button type="button" class="btn-secondary" onclick="toggleWorkbench()">
+          <span>🧮 Caesar Decoder & Notes</span>
         </button>
 
-        <!-- Countdown Timer -->
-        <div id="timer-box" class="flex items-center gap-2 bg-noir-950 border-2 border-amber-500/50 px-3.5 py-1.5 rounded-xl shadow-lg">
-          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span id="timer-display" class="font-mono font-extrabold text-base sm:text-lg text-amber-400 tracking-wider">30:00</span>
-          <button id="pause-btn" onclick="togglePause()" title="Pause/Resume Timer" class="ml-1 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">
-            II
-          </button>
+        <button type="button" class="btn-secondary" onclick="downloadStandaloneHTML()" title="Save offline HTML copy">
+          <span>⬇ Download HTML</span>
+        </button>
+
+        <div id="timer-box" class="timer-box">
+          <span class="timer-text" id="timer-display">30:00</span>
+          <button type="button" id="pause-btn" class="pause-btn" onclick="togglePause()" title="Pause or Resume Timer">II</button>
         </div>
       </div>
     </div>
 
-    <!-- Collapsible Cipher Reference Bar -->
-    <div id="cipher-drawer" class="hidden border-t border-slate-800 bg-noir-950/95 px-4 py-3">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Number Substitution & Caesar Cipher Reference</span>
-            <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">Example: C = 3</span>
+    <!-- Collapsible Number Substitution Reference Bar -->
+    <div id="cipher-drawer" class="cipher-drawer hidden">
+      <div class="cipher-drawer-inner">
+        <div class="cipher-drawer-head">
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.78rem;font-weight:800;color:var(--amber-400);text-transform:uppercase;">
+              Number Substitution Table (A = 1 ... C = 3 ... Z = 26)
+            </span>
+            <span class="mono" style="font-size:0.72rem;background:rgba(245,158,11,0.18);color:var(--amber-300);padding:0.15rem 0.5rem;border-radius:999px;border:1px solid rgba(245,158,11,0.35);">
+              Example: C = 3
+            </span>
           </div>
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <span>Preview Caesar Shift:</span>
-            <button onclick="adjustCipherPreview(-1)" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded border border-slate-600 text-white font-mono">-1</button>
-            <span id="cipher-shift-label" class="font-mono font-bold text-sky-400">Shift 0 (Standard A=1)</span>
-            <button onclick="adjustCipherPreview(1)" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded border border-slate-600 text-white font-mono">+1</button>
-            <button onclick="resetCipherPreview()" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded border border-slate-600 text-slate-300">Reset</button>
+          <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-400);">
+            <span>Shift Preview:</span>
+            <button type="button" class="pause-btn" onclick="adjustCipherPreview(-1)">-1</button>
+            <span id="cipher-shift-label" class="mono" style="color:var(--sky-400);font-weight:700;">Shift 0 (Standard A=1)</span>
+            <button type="button" class="pause-btn" onclick="adjustCipherPreview(1)">+1</button>
+            <button type="button" class="pause-btn" onclick="resetCipherPreview()">Reset</button>
           </div>
         </div>
-        <div id="cipher-grid" class="grid grid-cols-13 sm:grid-cols-26 gap-1 text-center font-mono text-xs">
-          <!-- Populated by JS -->
-        </div>
+        <div id="cipher-grid" class="cipher-grid"></div>
       </div>
     </div>
   </header>
 
-  <!-- ==================== SCREEN 1: TEAM BRIEFING & SETUP ==================== -->
-  <main id="setup-screen" class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
-    <div class="bg-noir-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-      <!-- Top Decorative Accent -->
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-sky-500 to-emerald-500"></div>
+  <!-- ==================== SCREEN 1: 2-PLAYER SQUAD SETUP ==================== -->
+  <main id="setup-screen" class="container-narrow">
+    <div class="panel">
+      <div class="accent-bar"></div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-mono font-bold uppercase tracking-wider">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-          Urgent Case File • Math Year 8-1
-        </span>
-        <span class="text-xs font-mono text-slate-400">Quarter 2 Exam Scope: Units 4, 6 & 7</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <span class="pill-urgent"><span class="dot-ping"></span> Urgent Case File • Math Year 8-1</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span class="mono" style="font-size:0.76rem;color:var(--text-400);">Quarter 2 Scope: Units 4, 6 &amp; 7</span>
+          <button type="button" class="btn-secondary" onclick="downloadStandaloneHTML()">⬇ Download HTML</button>
+        </div>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
-        The Midnight <span class="text-amber-400">Exam Heist</span>
-      </h1>
-
-      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-        Disaster in <strong class="text-white">Math Year 8-1</strong>! Someone broke into Mr. Muhammad (Ben) Amir's locked filing cabinet last night and stole the <strong class="text-amber-300">January 2027 Quarter 2 Examination</strong> papers! Security logs prove that <strong class="text-red-400">2 students from our class</strong> worked together as accomplices.
+      <h1 class="hero-title">The Midnight <span>Exam Heist</span></h1>
+      <p class="hero-desc">
+        Alert in <strong>Math Year 8-1</strong>! Someone broke into the locked mathematics cabinet last night and took the
+        <strong style="color:var(--amber-300);">January 2027 Quarter 2 Examination</strong> papers. Security logs confirm that
+        <strong style="color:var(--red-400);">2 students from our class</strong> teamed up as accomplices.
       </p>
 
-      <!-- Mission Rules Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        <div class="bg-noir-800/80 border border-slate-700/70 rounded-2xl p-4">
-          <div class="text-amber-400 font-mono font-bold text-sm mb-1">01. TWO-PLAYER SQUAD</div>
-          <p class="text-xs text-slate-300 leading-relaxed">Team up in pairs! Both detectives collaborate to crack 14 forensic math clues across two suspect dossiers.</p>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3 style="color:var(--amber-400);">01. TWO-PERSON SQUAD</h3>
+          <p>Partner up in pairs! Collaborate to solve 14 forensic math clues split across Dossier A and Dossier B.</p>
         </div>
-        <div class="bg-noir-800/80 border border-slate-700/70 rounded-2xl p-4">
-          <div class="text-sky-400 font-mono font-bold text-sm mb-1">02. CIPHER DECODING</div>
-          <p class="text-xs text-slate-300 leading-relaxed">Each math answer equals a number from <span class="font-mono text-white">1–26</span> (<span class="font-mono text-amber-300">A=1, B=2, C=3...</span>), plus a final <span class="text-sky-300 font-semibold">Caesar Shift</span> lock!</p>
+        <div class="rule-card">
+          <h3 style="color:var(--sky-400);">02. NUMBER + CAESAR CIPHER</h3>
+          <p>Each answer gives a number <span class="mono" style="color:#fff;">1–26</span> (<span class="mono" style="color:var(--amber-300);">A=1, B=2, C=3...</span>). Shift the decoded letters back by <span class="mono" style="color:var(--sky-300);">-3</span> to unmask both culprits.</p>
         </div>
-        <div class="bg-noir-800/80 border border-slate-700/70 rounded-2xl p-4">
-          <div class="text-emerald-400 font-mono font-bold text-sm mb-1">03. 30-MINUTE CLOCK</div>
-          <p class="text-xs text-slate-300 leading-relaxed">Solve all Geometry, Functions, and Exponents & Roots puzzles before the 30:00 timer runs out.</p>
+        <div class="rule-card">
+          <h3 style="color:var(--emerald-400);">03. 30-MINUTE CHALLENGE</h3>
+          <p>Beat the 30:00 countdown across Unit 4 Geometry, Unit 6 Functions, and Unit 7 Exponents &amp; Roots.</p>
         </div>
       </div>
 
-      <!-- Team Selection Form -->
-      <div class="bg-noir-950/90 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6">
-        <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-          <span>Select Your 2-Detective Team (Math Year 8-1)</span>
-        </h2>
+      <div class="setup-box">
+        <div class="setup-box-header">
+          <h2 style="font-size:1.05rem;font-weight:800;">Select Your 2-Detective Team (Math Year 8-1)</h2>
+          <button type="button" class="btn-secondary" onclick="pickRandomDetectivePair()">🎲 Quick Random Pair</button>
+        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <div class="team-grid">
           <div>
-            <label for="detective-1" class="block text-xs font-mono uppercase tracking-wider text-amber-400 mb-1.5">Detective Partner A</label>
-            <select id="detective-1" onchange="validateTeamSelection()" class="w-full bg-noir-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition">
-              <!-- Populated by JS -->
-            </select>
+            <label for="detective-1" class="field-label" style="color:var(--amber-400);">Detective 1 (Dossier A Lead)</label>
+            <select id="detective-1" onchange="validateTeamSelection()" style="width:100%;"></select>
           </div>
           <div>
-            <label for="detective-2" class="block text-xs font-mono uppercase tracking-wider text-sky-400 mb-1.5">Detective Partner B</label>
-            <select id="detective-2" onchange="validateTeamSelection()" class="w-full bg-noir-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400 transition">
-              <!-- Populated by JS -->
-            </select>
+            <label for="detective-2" class="field-label" style="color:var(--sky-400);">Detective 2 (Dossier B Lead)</label>
+            <select id="detective-2" onchange="validateTeamSelection()" style="width:100%;"></select>
           </div>
         </div>
 
-        <!-- Timer Duration Selector -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
+        <div class="duration-row">
           <div>
-            <span class="block text-xs font-mono uppercase tracking-wider text-slate-400">Challenge Timer Duration</span>
-            <span class="text-xs text-slate-500">Standard exam simulation is 30 minutes</span>
+            <span class="field-label" style="color:var(--text-300);margin-bottom:0.15rem;">Challenge Timer Preset</span>
+            <span style="font-size:0.76rem;color:var(--text-500);">Standard 14-clue investigation is 30 minutes</span>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="setDuration(20)" id="dur-20" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-noir-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition">20 Min</button>
-            <button type="button" onclick="setDuration(30)" id="dur-30" class="dur-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-amber-500 text-noir-950 border border-amber-400 shadow">30 Min (Default)</button>
-            <button type="button" onclick="setDuration(45)" id="dur-45" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-noir-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition">45 Min</button>
+          <div class="dur-group">
+            <button type="button" id="dur-20" class="dur-btn" onclick="setDuration(20)">20 Min</button>
+            <button type="button" id="dur-30" class="dur-btn active" onclick="setDuration(30)">30 Min (Default)</button>
+            <button type="button" id="dur-45" class="dur-btn" onclick="setDuration(45)">45 Min</button>
           </div>
         </div>
 
-        <p id="setup-warning" class="hidden mt-3 text-xs text-red-400 font-semibold">
-          Please select two different detectives from the class roster!
+        <p id="setup-warning" class="hidden" style="margin-top:0.75rem;color:var(--red-400);font-size:0.8rem;font-weight:700;">
+          Please select two different students from the Math Year 8-1 class list!
         </p>
       </div>
 
-      <button id="start-btn" onclick="startInvestigation()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-noir-950 font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-amber-500/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
-        <span>START INVESTIGATION & LAUNCH TIMER</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      <button type="button" id="start-btn" class="btn-primary" onclick="startInvestigation()" style="width:100%;padding:1rem 1.5rem;font-size:1.05rem;">
+        START INVESTIGATION &amp; LAUNCH TIMER →
       </button>
     </div>
   </main>
 
-  <!-- ==================== SCREEN 2: ACTIVE INVESTIGATION WORKSPACE ==================== -->
-  <main id="game-screen" class="hidden max-w-7xl mx-auto px-4 py-6 space-y-6">
+  <!-- ==================== SCREEN 2: ACTIVE INVESTIGATION ==================== -->
+  <main id="game-screen" class="container-wide hidden">
 
-    <!-- Top Forensic Banner: Live Decoded Clue Board -->
-    <section class="bg-noir-900/95 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <!-- Forensic Evidence Board -->
+    <section class="panel">
+      <div class="board-header">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="text-amber-400">🔍</span> Forensic Evidence Board
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400">
-            Solve each Grade 8 Math clue to reveal a number (<span class="font-mono text-amber-300">1–26</span>), convert it using <span class="font-mono text-white">A=1 ... C=3 ... Z=26</span>, then apply the <span class="text-sky-400 font-semibold">Caesar Shift</span> to unmask the 2 culprits!
+          <h2 style="font-size:1.25rem;font-weight:800;">🔍 Forensic Evidence Board</h2>
+          <p style="font-size:0.84rem;color:var(--text-400);">
+            Solve each clue (<span class="mono" style="color:var(--amber-300);">1–26</span>) to get its encrypted letter (<span class="mono" style="color:#fff;">A=1, C=3...</span>), then shift backward by <strong style="color:var(--sky-300);">-3</strong> in the Caesar Decoder to reveal each 7-letter target code.
           </p>
         </div>
-        <button onclick="openAccusationModal()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/20 flex items-center gap-2 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          <span>Submit Final Accusation</span>
-        </button>
+        <a href="#accusation-section" class="btn-danger" style="text-decoration:none;">
+          ⚖ Submit Final Accusation
+        </a>
       </div>
 
-      <!-- Two Suspect Dossier Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Dossier A: Suspect #1 -->
-        <div class="bg-noir-950/90 border border-amber-500/30 rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="dossier-grid">
+        <!-- Dossier A -->
+        <div class="dossier-card dossier-a">
+          <div class="dossier-top">
             <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Dossier A • Partner A Lead</span>
-              <h3 class="text-base font-bold text-white">Criminal #1 Codename + Caesar Lock</h3>
+              <span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--amber-400);text-transform:uppercase;">Dossier A • Detective 1 Lead</span>
+              <h3 style="font-size:1rem;font-weight:800;">Suspect A Encrypted Code (7 Clues)</h3>
             </div>
-            <span id="dossier-a-status" class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0/7 Clues</span>
+            <span id="dossier-a-status" class="mono" style="font-size:0.75rem;padding:0.25rem 0.6rem;border-radius:999px;background:var(--bg-800);border:1px solid var(--border);">0/7 Solved</span>
           </div>
 
-          <!-- Letter Slots for Suspect 1 -->
-          <div id="slots-suspect-1" class="flex flex-wrap items-center gap-2 mb-3">
-            <!-- Populated by JS -->
-          </div>
+          <div id="slots-suspect-1" class="slots-row"></div>
 
-          <!-- Caesar Shift Decoder for Dossier A -->
-          <div class="bg-noir-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs text-slate-300">
-              <span class="font-bold text-amber-300">Caesar Cipher Shift (+3):</span>
-              <span class="text-slate-400 block sm:inline">Shift each decoded letter <strong>BACK 3</strong> (e.g., <span class="font-mono text-white">F → C</span>) to reveal Suspect #1!</span>
+          <div class="caesar-strip">
+            <div>
+              <strong style="color:var(--amber-300);">Caesar Shift (-3):</strong>
+              <span style="color:var(--text-400);"> Shift each encrypted letter back 3 (e.g., <span class="mono" style="color:#fff;">F → C</span>)</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs font-mono text-slate-400">Decoded Name:</span>
-              <span id="revealed-name-1" class="font-mono font-extrabold text-sm px-2.5 py-1 rounded bg-noir-950 border border-slate-700 text-amber-400 tracking-widest">?????</span>
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <span class="mono" style="font-size:0.74rem;color:var(--text-400);">Target:</span>
+              <span id="revealed-name-1" class="decoded-pill" style="color:var(--amber-400);">???????</span>
             </div>
           </div>
         </div>
 
-        <!-- Dossier B: Suspect #2 -->
-        <div class="bg-noir-950/90 border border-sky-500/30 rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3">
+        <!-- Dossier B -->
+        <div class="dossier-card dossier-b">
+          <div class="dossier-top">
             <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-sky-400 font-bold">Dossier B • Partner B Lead</span>
-              <h3 class="text-base font-bold text-white">Criminal #2 Codename + Caesar Lock</h3>
+              <span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--sky-400);text-transform:uppercase;">Dossier B • Detective 2 Lead</span>
+              <h3 style="font-size:1rem;font-weight:800;">Suspect B Encrypted Code (7 Clues)</h3>
             </div>
-            <span id="dossier-b-status" class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0/7 Clues</span>
+            <span id="dossier-b-status" class="mono" style="font-size:0.75rem;padding:0.25rem 0.6rem;border-radius:999px;background:var(--bg-800);border:1px solid var(--border);">0/7 Solved</span>
           </div>
 
-          <!-- Letter Slots for Suspect 2 -->
-          <div id="slots-suspect-2" class="flex flex-wrap items-center gap-2 mb-3">
-            <!-- Populated by JS -->
-          </div>
+          <div id="slots-suspect-2" class="slots-row"></div>
 
-          <!-- Caesar Shift Decoder for Dossier B -->
-          <div class="bg-noir-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs text-slate-300">
-              <span class="font-bold text-sky-300">Caesar Cipher Shift (+3):</span>
-              <span class="text-slate-400 block sm:inline">Shift each decoded letter <strong>BACK 3</strong> (e.g., <span class="font-mono text-white">D → A</span>) to reveal Suspect #2!</span>
+          <div class="caesar-strip">
+            <div>
+              <strong style="color:var(--sky-300);">Caesar Shift (-3):</strong>
+              <span style="color:var(--text-400);"> Shift each encrypted letter back 3 (e.g., <span class="mono" style="color:#fff;">D → A</span>)</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs font-mono text-slate-400">Decoded Name:</span>
-              <span id="revealed-name-2" class="font-mono font-extrabold text-sm px-2.5 py-1 rounded bg-noir-950 border border-slate-700 text-sky-400 tracking-widest">?????</span>
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <span class="mono" style="font-size:0.74rem;color:var(--text-400);">Target:</span>
+              <span id="revealed-name-2" class="decoded-pill" style="color:var(--sky-400);">???????</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Filter & Unit Tabs -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="filterClues('ALL')" id="tab-ALL" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-noir-950 shadow transition">All Clues (14)</button>
-        <button onclick="filterClues('A')" id="tab-A" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-noir-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition">Dossier A: Suspect #1 (7)</button>
-        <button onclick="filterClues('B')" id="tab-B" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-noir-800 text-slate-300 border border-slate-700 hover:border-sky-400 transition">Dossier B: Suspect #2 (7)</button>
+    <!-- Clue Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button type="button" id="tab-ALL" class="filter-tab active" onclick="filterClues('ALL')">All Clues (14)</button>
+        <button type="button" id="tab-A" class="filter-tab" onclick="filterClues('A')">Dossier A: Suspect A (7)</button>
+        <button type="button" id="tab-B" class="filter-tab" onclick="filterClues('B')">Dossier B: Suspect B (7)</button>
       </div>
-      <div class="text-xs text-slate-400 font-mono">
-        Units Covered: <span class="text-emerald-400">Unit 4 Geometry</span> • <span class="text-sky-400">Unit 6 Functions</span> • <span class="text-purple-400">Unit 7 Exponents & Roots</span>
+      <div class="mono" style="font-size:0.76rem;color:var(--text-400);">
+        Scope: <span style="color:var(--emerald-400);">Unit 4 Geometry</span> • <span style="color:var(--sky-400);">Unit 6 Functions</span> • <span style="color:var(--purple-400);">Unit 7 Exponents &amp; Roots</span>
       </div>
     </div>
 
-    <!-- Clues Grid -->
-    <section id="clues-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <!-- Populated dynamically by JS -->
-    </section>
+    <!-- 14 Clue Cards Grid -->
+    <section id="clues-container" class="clues-grid"></section>
 
-    <!-- Suspect Lineup Reference Footer -->
-    <section class="bg-noir-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <!-- Interactive Caesar (-3) Decoder Workbench + Final Accusation Panel -->
+    <section id="accusation-section" class="panel">
+      <div class="board-header">
         <div>
-          <h3 class="text-base font-bold text-white">Math Year 8-1 Class Suspect Lineup</h3>
-          <p class="text-xs text-slate-400">Your 2-person detective team is cleared. Two of the remaining 8 classmates are the culprits!</p>
+          <h2 style="font-size:1.2rem;font-weight:800;">⚖ Caesar (-3) Shift Workbench &amp; Final Accusation</h2>
+          <p style="font-size:0.84rem;color:var(--text-400);">
+            Use the Caesar Shift (-3) decoder below to verify both 7-letter target codes, then select <strong>Suspect A</strong> and <strong>Suspect B</strong> to close the case.
+          </p>
         </div>
-        <button onclick="openAccusationModal()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-xs transition">
-          Ready to Arrest Suspects →
+        <button type="button" class="btn-secondary" onclick="syncSolvedLettersToWorkbench()">
+          ↻ Auto-Fill Solved Cipher Letters
         </button>
       </div>
-      <div id="lineup-preview" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5">
-        <!-- Populated by JS -->
+
+      <!-- Interactive Caesar (-3) Workbench -->
+      <div class="dossier-grid" style="margin-bottom:1.25rem;">
+        <div class="setup-box" style="margin-bottom:0;">
+          <label for="wb-input-a" class="field-label" style="color:var(--amber-400);">Dossier A Caesar (-3) Decoder</label>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <input id="wb-input-a" type="text" maxlength="7" placeholder="Enter 7 cipher letters..." oninput="updateWorkbench()" class="mono" style="flex:1;min-width:160px;text-transform:uppercase;" />
+            <span style="color:var(--text-400);font-weight:700;">→ (-3) →</span>
+            <span id="wb-output-a" class="decoded-pill" style="color:var(--emerald-400);min-width:110px;text-align:center;">-------</span>
+          </div>
+        </div>
+
+        <div class="setup-box" style="margin-bottom:0;">
+          <label for="wb-input-b" class="field-label" style="color:var(--sky-400);">Dossier B Caesar (-3) Decoder</label>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <input id="wb-input-b" type="text" maxlength="7" placeholder="Enter 7 cipher letters..." oninput="updateWorkbench()" class="mono" style="flex:1;min-width:160px;text-transform:uppercase;" />
+            <span style="color:var(--text-400);font-weight:700;">→ (-3) →</span>
+            <span id="wb-output-b" class="decoded-pill" style="color:var(--emerald-400);min-width:110px;text-align:center;">-------</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Accusation Dropdowns -->
+      <div class="accusation-box">
+        <span class="mono" style="font-size:0.74rem;font-weight:800;color:var(--red-400);text-transform:uppercase;">Official Arrest Warrant</span>
+        <h3 style="font-size:1.1rem;font-weight:800;margin-top:0.2rem;">Name Both Exam Heist Culprits</h3>
+        <p style="font-size:0.82rem;color:var(--text-300);margin-top:0.25rem;">
+          Match your two decrypted 7-letter target codes against the Math Year 8-1 class list below. An incorrect warrant deducts <strong style="color:var(--red-400);">2:00</strong> from your clock!
+        </p>
+
+        <div class="accusation-grid">
+          <div>
+            <label for="accuse-suspect-a" class="field-label" style="color:var(--amber-400);">Suspect A (Dossier A Culprit)</label>
+            <select id="accuse-suspect-a" style="width:100%;"></select>
+          </div>
+          <div>
+            <label for="accuse-suspect-b" class="field-label" style="color:var(--sky-400);">Suspect B (Dossier B Culprit)</label>
+            <select id="accuse-suspect-b" style="width:100%;"></select>
+          </div>
+        </div>
+
+        <div id="accusation-feedback" class="hidden" style="margin-bottom:0.9rem;padding:0.7rem 0.9rem;border-radius:12px;font-size:0.82rem;font-weight:700;"></div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn-danger" onclick="verifyAccusation()" style="padding:0.75rem 1.4rem;font-size:0.92rem;">
+            🔒 Submit Final Accusation
+          </button>
+        </div>
+      </div>
+
+      <!-- Class Suspect Lineup Reference -->
+      <div style="margin-top:1.35rem;">
+        <h3 style="font-size:0.92rem;font-weight:800;color:var(--text-200);">Math Year 8-1 Suspect Reference Roster (7-Letter Target Codes)</h3>
+        <p style="font-size:0.76rem;color:var(--text-400);">Your 2-person detective squad is cleared. Two of the remaining 8 classmates match the decrypted target codes.</p>
+        <div id="lineup-preview" class="roster-grid"></div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== MODAL: FINAL ACCUSATION ==================== -->
-  <div id="accusation-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-noir-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
-      <button onclick="closeAccusationModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white bg-slate-800 rounded-full p-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
+  <!-- ==================== FLOATING CAESAR & SCRATCHPAD DRAWER ==================== -->
+  <aside id="workbench-drawer" class="floating-drawer hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
+      <span class="mono" style="font-size:0.75rem;font-weight:800;color:var(--sky-400);text-transform:uppercase;">Detective Scratchpad &amp; Quick Shift</span>
+      <button type="button" class="pause-btn" onclick="toggleWorkbench()">Close</button>
+    </div>
+    <textarea id="scratchpad-text" rows="5" placeholder="Show your step-by-step algebra here (e.g., 8x + 5 + 7x + 10 = 90)..." style="width:100%;font-family:var(--font-mono);font-size:0.78rem;margin-bottom:0.6rem;"></textarea>
+    <div style="background:var(--bg-950);border:1px solid var(--border);border-radius:12px;padding:0.6rem;">
+      <div style="font-size:0.72rem;color:var(--text-400);margin-bottom:0.35rem;font-weight:600;">Quick Caesar (-3) Letter Shifter:</div>
+      <div style="display:flex;align-items:center;gap:0.45rem;">
+        <input id="quick-caesar-in" type="text" maxlength="10" placeholder="e.g. FKORHAA" oninput="runQuickCaesar()" class="mono" style="flex:1;padding:0.4rem 0.6rem;font-size:0.8rem;text-transform:uppercase;" />
+        <span style="color:var(--text-500);">→</span>
+        <span id="quick-caesar-out" class="mono" style="font-weight:800;color:var(--emerald-400);min-width:74px;">-------</span>
+      </div>
+    </div>
+  </aside>
 
-      <div class="text-xs font-mono uppercase tracking-wider text-red-400 font-bold mb-1">Official Arrest Warrant</div>
-      <h2 class="text-2xl font-extrabold text-white mb-2">Identify Both Exam Heist Culprits</h2>
-      <p class="text-xs sm:text-sm text-slate-300 mb-5">
-        Select the <strong>2 classmates</strong> revealed by your Caesar-decoded clues. Be careful—an incorrect warrant costs a <span class="text-red-400 font-bold">2-minute time penalty</span>!
-      </p>
+  <!-- ==================== SCREEN 3: CASE DEBRIEF / SUMMARY ==================== -->
+  <main id="end-screen" class="container-narrow hidden">
+    <div class="panel" style="text-align:center;">
+      <div id="end-banner-bar" class="accent-bar"></div>
 
-      <div id="suspect-selection-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5 max-h-[50vh] overflow-y-auto pr-1">
-        <!-- Populated by JS -->
+      <div id="end-badge" class="pill-urgent" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.38);color:var(--emerald-400);">
+        Case Closed • Exam Papers Recovered!
       </div>
 
-      <div id="accusation-feedback" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
+      <h1 id="end-title" class="hero-title" style="margin-top:0.85rem;">Mystery Solved!</h1>
+      <p id="end-subtitle" class="hero-desc" style="max-width:640px;margin:0 auto 1.5rem;">
+        Outstanding teamwork! Your squad decoded the math ciphers and recovered the Quarter 2 Examination.
+      </p>
 
-      <div class="flex items-center justify-end gap-3">
-        <button onclick="closeAccusationModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Cancel</button>
-        <button onclick="verifyAccusation()" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-extrabold shadow-lg shadow-red-600/30">
-          Issue Arrest Warrant
+      <div class="dossier-grid" style="text-align:left;max-width:720px;margin:0 auto 1.25rem;">
+        <div class="dossier-card" style="border-color:rgba(239,68,68,0.45);">
+          <span class="mono" style="font-size:0.72rem;font-weight:800;color:var(--red-400);text-transform:uppercase;">Culprit A Apprehended</span>
+          <div id="final-culprit-1" style="font-size:1.05rem;font-weight:800;margin-top:0.25rem;">Name</div>
+          <div id="final-code-1" class="mono" style="font-size:0.78rem;color:var(--amber-400);margin-top:0.25rem;">Cipher: ------- → Target: -------</div>
+        </div>
+        <div class="dossier-card" style="border-color:rgba(239,68,68,0.45);">
+          <span class="mono" style="font-size:0.72rem;font-weight:800;color:var(--red-400);text-transform:uppercase;">Culprit B Apprehended</span>
+          <div id="final-culprit-2" style="font-size:1.05rem;font-weight:800;margin-top:0.25rem;">Name</div>
+          <div id="final-code-2" class="mono" style="font-size:0.78rem;color:var(--sky-400);margin-top:0.25rem;">Cipher: ------- → Target: -------</div>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="max-width:720px;margin:0 auto 1.75rem;">
+        <div class="stat-card">
+          <div class="lbl">Time Remaining</div>
+          <div id="stat-time" class="val" style="color:var(--amber-400);">14:20</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Clues Decoded</div>
+          <div id="stat-clues" class="val" style="color:var(--emerald-400);">14 / 14</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Hints Used</div>
+          <div id="stat-hints" class="val" style="color:var(--sky-400);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Detective Rank</div>
+          <div id="stat-rank" class="val" style="color:var(--purple-400);font-size:1.05rem;padding-top:0.25rem;">Chief Sleuth</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+        <button type="button" class="btn-primary" onclick="resetToSetup()" style="padding:0.9rem 1.75rem;font-size:0.98rem;">
+          Play Again (Randomize New Culprits)
+        </button>
+        <button type="button" class="btn-secondary" onclick="downloadStandaloneHTML()" style="padding:0.9rem 1.25rem;">
+          ⬇ Download HTML
         </button>
       </div>
     </div>
-  </div>
-
-  <!-- ==================== MODAL: DETECTIVE SCRATCHPAD ==================== -->
-  <div id="scratchpad-modal" class="hidden fixed bottom-4 right-4 z-50 w-80 sm:w-96 bg-noir-900 border border-slate-700 rounded-2xl shadow-2xl p-4">
-    <div class="flex items-center justify-between mb-2">
-      <span class="text-xs font-mono font-bold uppercase text-sky-400">Detective Scratchpad & Caesar Helper</span>
-      <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-white text-xs px-2 py-0.5 rounded bg-slate-800">Close</button>
-    </div>
-    <textarea id="scratchpad-text" rows="5" placeholder="Write equations, angle sums (90° / 180°), slope calculations, or shift letters back by 3 here..." class="w-full bg-noir-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-400 mb-2"></textarea>
-    <div class="bg-noir-950 border border-slate-800 rounded-xl p-2.5">
-      <div class="text-[11px] text-slate-400 mb-1 font-semibold">Quick Caesar (-3) Letter Decoder:</div>
-      <div class="flex items-center gap-2">
-        <input id="caesar-quick-input" type="text" maxlength="12" placeholder="Type cipher letters (e.g. FKLOH)" oninput="runQuickCaesar()" class="flex-1 bg-noir-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono uppercase text-white focus:outline-none focus:border-amber-400" />
-        <span class="text-slate-500">→</span>
-        <span id="caesar-quick-output" class="font-mono font-bold text-sm text-emerald-400 min-w-[70px]">---</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SCREEN 3: CASE CLOSED / MISSION DEBRIEF ==================== -->
-  <main id="end-screen" class="hidden max-w-4xl mx-auto px-4 py-10">
-    <div class="bg-noir-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl text-center relative overflow-hidden">
-      <div id="end-banner-bar" class="absolute top-0 left-0 right-0 h-2 bg-emerald-500"></div>
-
-      <div id="end-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
-        Case Solved • Exam Recovered!
-      </div>
-
-      <h1 id="end-title" class="text-3xl sm:text-5xl font-extrabold text-white mb-3">Mystery Solved!</h1>
-      <p id="end-subtitle" class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8">
-        Outstanding detective work! Your team cracked the math ciphers and recovered the Quarter 2 Examination papers.
-      </p>
-
-      <!-- Culprits Reveal Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8 text-left">
-        <div class="bg-noir-950 border border-red-500/40 rounded-2xl p-4">
-          <span class="text-xs font-mono uppercase text-red-400 font-bold">Apprehended Culprit #1</span>
-          <div id="final-culprit-1" class="text-lg font-extrabold text-white mt-1">Name</div>
-          <div id="final-code-1" class="text-xs font-mono text-amber-400 mt-1">Cipher: --- → ---</div>
-        </div>
-        <div class="bg-noir-950 border border-red-500/40 rounded-2xl p-4">
-          <span class="text-xs font-mono uppercase text-red-400 font-bold">Apprehended Culprit #2</span>
-          <div id="final-culprit-2" class="text-lg font-extrabold text-white mt-1">Name</div>
-          <div id="final-code-2" class="text-xs font-mono text-sky-400 mt-1">Cipher: --- → ---</div>
-        </div>
-      </div>
-
-      <!-- Performance Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-8">
-        <div class="bg-noir-800/80 border border-slate-700 rounded-2xl p-4">
-          <div class="text-xs text-slate-400">Time Remaining</div>
-          <div id="stat-time" class="text-xl font-mono font-extrabold text-amber-400 mt-1">12:34</div>
-        </div>
-        <div class="bg-noir-800/80 border border-slate-700 rounded-2xl p-4">
-          <div class="text-xs text-slate-400">Clues Cracked</div>
-          <div id="stat-clues" class="text-xl font-mono font-extrabold text-emerald-400 mt-1">14 / 14</div>
-        </div>
-        <div class="bg-noir-800/80 border border-slate-700 rounded-2xl p-4">
-          <div class="text-xs text-slate-400">First-Try Accuracy</div>
-          <div id="stat-accuracy" class="text-xl font-mono font-extrabold text-sky-400 mt-1">93%</div>
-        </div>
-        <div class="bg-noir-800/80 border border-slate-700 rounded-2xl p-4">
-          <div class="text-xs text-slate-400">Detective Rank</div>
-          <div id="stat-rank" class="text-base font-extrabold text-purple-400 mt-1.5">Master Sleuth</div>
-        </div>
-      </div>
-
-      <button onclick="resetToSetup()" class="px-8 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-noir-950 font-extrabold text-base shadow-lg transition">
-        Play Again (Randomize New Culprits)
-      </button>
-    </div>
   </main>
 
-  <!-- ==================== JAVASCRIPT GAME ENGINE & QUESTION BANK ==================== -->
+  <!-- ==================== VANILLA JS GAME ENGINE ==================== -->
   <script>
     /**
-     * CLASS ROSTER (Math Year 8-1)
-     * Each entry has full display name and uppercase codename (A-Z only) used for cipher encoding.
+     * EXACT 10-STUDENT ROSTER (Math Year 8-1)
+     * Each student maps to a 7-letter target code padded with 'X', which shifts +3 in Caesar cipher.
      */
     const STUDENTS = [
-      { id: 'chloe',   full: 'Chung, Yuna (Chloe)',                     code: 'CHLOE'   },
-      { id: 'julia',   full: 'Du, Yutong (Julia)',                      code: 'JULIA'   },
-      { id: 'kabir',   full: 'Gagneja, Kabir',                          code: 'KABIR'   },
-      { id: 'jay',     full: 'Lee, Jay',                                code: 'JAY'     },
-      { id: 'emma',    full: 'Li, Yueying (Emma)',                      code: 'EMMA'    },
-      { id: 'sabrina', full: 'Sunggayan, Sabrina Althea Patayan (Sabrina)', code: 'SABRINA' },
-      { id: 'eshel',   full: 'Tsuji, Eshel (Eshel)',                    code: 'ESHEL'   },
-      { id: 'marvis',  full: 'Xi, Zixuan (Marvis)',                     code: 'MARVIS'  },
-      { id: 'carrie',  full: 'Yang, Leer (Carrie)',                     code: 'CARRIE'  },
-      { id: 'andy',    full: 'Zhang, Ankang (Andy)',                    code: 'ANDY'    }
+      { id: 'chloe',   full: 'Chung, Yuna (Chloe)',                       target: 'CHLOEXX', shifted: 'FKORHAA' },
+      { id: 'julia',   full: 'Du, Yutong (Julia)',                        target: 'JULIAXX', shifted: 'MXOLDDD' },
+      { id: 'kabir',   full: 'Gagneja, Kabir',                            target: 'KABIRXX', shifted: 'NDELUAA' },
+      { id: 'jay',     full: 'Lee, Jay',                                  target: 'JAYLEEX', shifted: 'MDBOHHA' },
+      { id: 'emma',    full: 'Li, Yueying (Emma)',                        target: 'EMMAXXX', shifted: 'HPPDDDD' },
+      { id: 'sabrina', full: 'Sunggayan, Sabrina Althea Patayan (Sabrina)', target: 'SABRINA', shifted: 'VDEULQD' },
+      { id: 'eshel',   full: 'Tsuji, Eshel (Eshel)',                      target: 'ESHELXX', shifted: 'HVKHODD' },
+      { id: 'marvis',  full: 'Xi, Zixuan (Marvis)',                       target: 'MARVISX', shifted: 'PDUYLVA' },
+      { id: 'carrie',  full: 'Yang, Leer (Carrie)',                       target: 'CARRIEX', shifted: 'FDUULHA' },
+      { id: 'andy',    full: 'Zhang, Ankang (Andy)',                      target: 'ANDYXXX', shifted: 'DQGBDDD' }
     ];
 
     /**
-     * COMPLETE 26-LETTER GRADE 8 MATHEMATICS QUESTION BANK (Answers 1 to 26)
-     * Strictly aligned with Quarter 2 Examination Scope:
-     * - Unit 4: Tools of Geometry (Angle pairs, Parallel lines & transversals, Coordinate geometry/bisectors)
-     * - Unit 6: Functions (Function rules, Rate of change/slope, Linear models, Line of best fit)
-     * - Unit 7: Exponents & Roots (Exponent rules, Zero/negative exponents, Scientific notation, Square/Cube roots)
-     *
-     * Every single answer has been verified to equal the exact integer 1..26 corresponding to A..Z.
+     * NON-REPEATING GRADE 8 MATHEMATICS QUESTION BANK (A=1 to Z=26)
+     * Multiple distinct variants (V1-V4) per repeated letter ensure students never receive
+     * the exact same numbers or prompt twice inside a suspect's 7-clue dossier.
      */
-    const QUESTION_BANK = {
-      1: {
-        letter: 'A', unit: 'Unit 7: Exponents & Roots', topic: 'Zero Exponent Property',
-        question: 'Evaluate the expression:  7⁰ + 5⁰ − 1²⁰²⁷',
-        hint: 'Remember the Zero Exponent Rule: any non-zero base raised to the power of 0 equals 1 (a⁰ = 1). So 1 + 1 − 1 = ?',
-        answer: 1
-      },
-      2: {
-        letter: 'B', unit: 'Unit 6: Functions', topic: 'Average Rate of Change (Slope)',
-        question: 'A linear function passes through the points (2, 5) and (6, 13). Calculate the average rate of change (slope) of the function.',
-        hint: 'Use the slope formula m = (y₂ − y₁) / (x₂ − x₁) = (13 − 5) / (6 − 2).',
-        answer: 2
-      },
-      3: {
-        letter: 'C', unit: 'Unit 7: Exponents & Roots', topic: 'Cube Roots',
-        question: 'Solve for x:   x³ = 27',
-        hint: 'Find the cube root of 27 (what integer multiplied by itself 3 times equals 27?).',
-        answer: 3
-      },
-      4: {
-        letter: 'D', unit: 'Unit 7: Exponents & Roots', topic: 'Quotient of Powers Rule',
-        question: 'Simplify (x⁹ · x³) / x⁸ into the form xⁿ. What is the value of the exponent n?',
-        hint: 'Add exponents in the numerator (9 + 3 = 12), then subtract the denominator exponent (12 − 8).',
-        answer: 4
-      },
-      5: {
-        letter: 'E', unit: 'Unit 4: Tools of Geometry', topic: 'Segment Bisector & Midpoint',
-        question: 'Point M is the midpoint of line segment AB. If AM = 3x + 2 and MB = 5x − 8, solve for x.',
-        hint: 'Since M bisects AB, AM = MB. Set 3x + 2 = 5x − 8 and solve for x.',
-        answer: 5
-      },
-      6: {
-        letter: 'F', unit: 'Unit 7: Exponents & Roots', topic: 'Scientific Notation',
-        question: 'The distance from a satellite to Earth is 4,500,000 meters. Written in scientific notation as 4.5 × 10ⁿ, what is the value of n?',
-        hint: 'Count how many places the decimal point moves left from 4,500,000 to 4.5.',
-        answer: 6
-      },
-      7: {
-        letter: 'G', unit: 'Unit 7: Exponents & Roots', topic: 'Estimating Irrational Roots',
-        question: 'Estimate √51 to the nearest whole integer.',
-        hint: '51 lies between perfect squares 49 (7²) and 64 (8²). Which integer is √51 closer to?',
-        answer: 7
-      },
-      8: {
-        letter: 'H', unit: 'Unit 6: Functions', topic: 'Evaluating Linear Functions',
-        question: 'Given the function rule f(x) = −3x + 20, find the output value f(4).',
-        hint: 'Substitute x = 4 into the rule: f(4) = −3(4) + 20.',
-        answer: 8
-      },
-      9: {
-        letter: 'I', unit: 'Unit 4: Tools of Geometry', topic: 'Vertical Angles',
-        question: 'Two intersecting lines form a pair of vertical angles measuring (4x + 12)° and (6x − 6)°. Solve for x.',
-        hint: 'Vertical angles are congruent (equal). Set 4x + 12 = 6x − 6 and solve for x.',
-        answer: 9
-      },
-      10: {
-        letter: 'J', unit: 'Unit 4: Tools of Geometry', topic: 'Complementary Angles',
-        question: 'Angle A and Angle B are complementary angles. If m∠A = (5x + 8)° and m∠B = (3x + 2)°, find the value of x.',
-        hint: 'Complementary angles add up to 90°. Solve (5x + 8) + (3x + 2) = 90.',
-        answer: 10
-      },
-      11: {
-        letter: 'K', unit: 'Unit 6: Functions', topic: 'Line of Best Fit Prediction',
-        question: 'A scatter plot of study hours (x) vs. quiz score (y) has a line of best fit y = 6x + 45. How many hours (x) are needed to predict a score of 111?',
-        hint: 'Substitute y = 111 into y = 6x + 45:  111 = 6x + 45, then solve for x.',
-        answer: 11
-      },
-      12: {
-        letter: 'L', unit: 'Unit 7: Exponents & Roots', topic: 'Power of a Power Rule',
-        question: 'Simplify (y⁴)³ into the form yⁿ. What is the value of n?',
-        hint: 'Use the Power of a Power Rule: (aᵐ)ⁿ = a^(m·n). Multiply 4 × 3.',
-        answer: 12
-      },
-      13: {
-        letter: 'M', unit: 'Unit 6: Functions', topic: 'Finding Input from Output',
-        question: 'A linear function has the equation y = 4x − 15. Find the input x when the output y = 37.',
-        hint: 'Set 37 = 4x − 15. Add 15 to both sides, then divide by 4.',
-        answer: 13
-      },
-      14: {
-        letter: 'N', unit: 'Unit 4: Tools of Geometry', topic: 'Parallel Lines & Alternate Interior Angles',
-        question: 'Parallel lines p and q are cut by a transversal. Two alternate interior angles measure (7x − 18)° and (5x + 10)°. Solve for x.',
-        hint: 'Alternate interior angles formed by parallel lines are equal: 7x − 18 = 5x + 10.',
-        answer: 14
-      },
-      15: {
-        letter: 'O', unit: 'Unit 4: Tools of Geometry', topic: 'Supplementary Angles',
-        question: 'Two angles form a linear pair (supplementary). Their measures are (8x + 5)° and (3x + 10)°. Solve for x.',
-        hint: 'Supplementary angles sum to 180°. Solve (8x + 5) + (3x + 10) = 180.',
-        answer: 15
-      },
-      16: {
-        letter: 'P', unit: 'Unit 7: Exponents & Roots', topic: 'Negative Exponents',
-        question: 'Evaluate the numerical expression:  (1 / 4)⁻²',
-        hint: 'Recall a⁻ⁿ = 1 / aⁿ. Flipping the fraction gives 4² = 4 × 4.',
-        answer: 16
-      },
-      17: {
-        letter: 'Q', unit: 'Unit 6: Functions', topic: 'Linear Rate of Change Table',
-        question: 'A table shows a linear function with points (1, 5), (3, 11), and (5, y). What is the missing output y?',
-        hint: 'Find the constant rate of change: y increases by 6 when x increases by 2 (slope = 3). Add 6 to 11.',
-        answer: 17
-      },
-      18: {
-        letter: 'R', unit: 'Unit 4: Tools of Geometry', topic: 'Same-Side Interior Angles',
-        question: 'Parallel lines m and n are cut by a transversal. Same-side interior angles measure (6x + 12)° and (3x + 6)°. Solve for x.',
-        hint: 'Same-side (consecutive) interior angles are supplementary (sum to 180°): (6x + 12) + (3x + 6) = 180.',
-        answer: 18
-      },
-      19: {
-        letter: 'S', unit: 'Unit 7: Exponents & Roots', topic: 'Square Roots & Operations',
-        question: 'Evaluate:  √144 + √49',
-        hint: '√144 = 12 and √49 = 7. Add the two integers together.',
-        answer: 19
-      },
-      20: {
-        letter: 'T', unit: 'Unit 6: Functions', topic: 'Y-Intercept of Linear Function',
-        question: 'A line with slope m = 3 passes through the point (4, 32). Find its y-intercept (b) in y = mx + b.',
-        hint: 'Substitute x = 4, y = 32, and m = 3 into y = mx + b:  32 = 3(4) + b.',
-        answer: 20
-      },
-      21: {
-        letter: 'U', unit: 'Unit 4: Tools of Geometry', topic: 'Corresponding Angles',
-        question: 'Parallel lines are cut by a transversal. Two corresponding angles measure (4x + 16)° and 100°. Solve for x.',
-        hint: 'Corresponding angles on parallel lines are congruent: 4x + 16 = 100.',
-        answer: 21
-      },
-      22: {
-        letter: 'V', unit: 'Unit 7: Exponents & Roots', topic: 'Solving Quadratic & Cubic Equations',
-        question: 'If x² = 289 (with x > 0) and y³ = 125, calculate the value of x + y.',
-        hint: '√289 = 17 and ∛125 = 5. Add 17 + 5.',
-        answer: 22
-      },
-      23: {
-        letter: 'W', unit: 'Unit 6: Functions', topic: 'Function Comparison',
-        question: 'Function A is f(x) = 5x + 3. Function B is g(x) = 2x + 10. Find the value of f(6) − g(5).',
-        hint: 'Calculate f(6) = 5(6) + 3 = 33 and g(5) = 2(5) + 10 = 20, then subtract.',
-        answer: 23
-      },
-      24: {
-        letter: 'X', unit: 'Unit 4: Tools of Geometry', topic: 'Coordinate Plane Distance',
-        question: 'Find the perimeter of a rectangle on the coordinate plane with vertices at (1, 2), (8, 2), (8, 7), and (1, 7).',
-        hint: 'Width = 8 − 1 = 7 units; Height = 7 − 2 = 5 units. Perimeter = 2(7 + 5).',
-        answer: 24
-      },
-      25: {
-        letter: 'Y', unit: 'Unit 7: Exponents & Roots', topic: 'Product & Quotient Exponent Laws',
-        question: 'Evaluate:  (5⁷ × 5⁻³) ÷ 5²',
-        hint: 'Combine exponents: 7 + (−3) − 2 = 2. Then evaluate 5².',
-        answer: 25
-      },
-      26: {
-        letter: 'Z', unit: 'Unit 6: Functions', topic: 'Linear Growth Modeling',
-        question: 'A water tank starts with 10 liters and fills at 4 liters per minute. How many liters are in the tank after 4 minutes?',
-        hint: 'Use V(t) = 4t + 10 with t = 4:  4(4) + 10.',
-        answer: 26
-      }
+    const QUESTION_VARIANTS = {
+      1: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Zero Exponent Law',
+          question: 'Evaluate the expression:  (5x³y²)⁰   (where x, y ≠ 0)',
+          hint: 'Any non-zero base raised to the power of 0 equals 1 (a⁰ = 1).',
+          answer: 1
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Zero & Power Rules',
+          question: 'Evaluate:  7⁰ + 5⁰ − 1²⁰²⁷',
+          hint: 'Apply a⁰ = 1 to both 7⁰ and 5⁰, and note that 1 raised to any power is 1: 1 + 1 − 1.',
+          answer: 1
+        },
+        {
+          unit: 'Unit 6: Functions', topic: 'Slope Between Two Points',
+          question: 'Find the slope (m) of the linear function passing through (2, 6) and (5, 9).',
+          hint: 'Use m = (y₂ − y₁) / (x₂ − x₁) = (9 − 6) / (5 − 2).',
+          answer: 1
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Cube Root Equations',
+          question: 'Solve for x:   ∛x = 1',
+          hint: 'Cube both sides of the equation: x = 1³.',
+          answer: 1
+        }
+      ],
+      2: [
+        {
+          unit: 'Unit 6: Functions', topic: 'Average Rate of Change',
+          question: 'Calculate the average rate of change of f(x) between (2, 5) and (6, 13).',
+          hint: 'Rate of change = (13 − 5) / (6 − 2) = 8 / 4.',
+          answer: 2
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Quadratic Root Equation',
+          question: 'Solve for positive x:   x² + 12 = 16',
+          hint: 'Subtract 12 from both sides to get x² = 4, then take the positive square root.',
+          answer: 2
+        }
+      ],
+      3: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Cube Roots',
+          question: 'Solve for x:   x³ = 27',
+          hint: 'Find the cube root of 27 (what integer multiplied by itself 3 times equals 27?).',
+          answer: 3
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Quotient of Powers',
+          question: 'Simplify and evaluate:   3⁹ ÷ 3⁸',
+          hint: 'Subtract the exponents: 3^(9 − 8) = 3¹.',
+          answer: 3
+        }
+      ],
+      4: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Quotient of Powers',
+          question: 'Simplify (4⁷ ÷ 4⁵) and then divide your result by 4.',
+          hint: '4^(7 − 5) = 4² = 16. Now divide 16 by 4.',
+          answer: 4
+        },
+        {
+          unit: 'Unit 6: Functions', topic: 'Evaluating Linear Functions',
+          question: 'A linear function is defined by g(x) = −2x + 14. Evaluate g(5).',
+          hint: 'Substitute x = 5 into the rule: −2(5) + 14 = −10 + 14.',
+          answer: 4
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Square & Cube Roots',
+          question: 'Evaluate:   √64 − ∛64',
+          hint: '√64 = 8 and ∛64 = 4. Subtract 8 − 4.',
+          answer: 4
+        },
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Vertical Angles',
+          question: 'Two intersecting lines form vertical angles measuring (5x + 12)° and (3x + 20)°. Solve for x.',
+          hint: 'Vertical angles are equal: set 5x + 12 = 3x + 20 and solve for x.',
+          answer: 4
+        }
+      ],
+      5: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Complementary Angles',
+          question: 'Two complementary angles measure (8x + 5)° and (7x + 10)°. Solve for x.',
+          hint: 'Complementary angles sum to 90°: (8x + 5) + (7x + 10) = 90.',
+          answer: 5
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Cube Root Equations',
+          question: 'Solve for x:   x³ − 25 = 100',
+          hint: 'Add 25 to get x³ = 125, then take the cube root ∛125.',
+          answer: 5
+        }
+      ],
+      6: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Scientific Notation',
+          question: 'Write 6,400,000 in scientific notation as 6.4 × 10ⁿ. What is the exponent n?',
+          hint: 'Count how many places the decimal moves left from 6,400,000 to 6.4.',
+          answer: 6
+        },
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Corresponding Angles',
+          question: 'Parallel lines cut by a transversal form corresponding angles of (6x − 4)° and (4x + 8)°. Solve for x.',
+          hint: 'Corresponding angles on parallel lines are congruent: 6x − 4 = 4x + 8.',
+          answer: 6
+        }
+      ],
+      7: [
+        {
+          unit: 'Unit 6: Functions', topic: 'Evaluating Linear Rules',
+          question: 'A linear function is defined by f(x) = 3x − 8. Evaluate f(5).',
+          hint: 'Substitute x = 5: f(5) = 3(5) − 8 = 15 − 8.',
+          answer: 7
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Estimating Irrational Roots',
+          question: 'Estimate √50 to the nearest whole number.',
+          hint: '50 sits between 49 (7²) and 64 (8²). Which integer is √50 closest to?',
+          answer: 7
+        }
+      ],
+      8: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Coordinate Plane Distance',
+          question: 'Find the length of a line segment on the coordinate plane from A(−3, 4) to B(5, 4).',
+          hint: 'Since both points have y = 4, find the horizontal distance |5 − (−3)|.',
+          answer: 8
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Negative & Product Laws',
+          question: 'Evaluate:   2⁻² × 2⁵',
+          hint: 'Add the exponents: −2 + 5 = 3, then compute 2³.',
+          answer: 8
+        },
+        {
+          unit: 'Unit 6: Functions', topic: 'Line of Best Fit',
+          question: 'A line of best fit is modeled by y = 1.5x + 2. Predict y when x = 4.',
+          hint: 'Multiply 1.5 × 4 = 6, then add 2.',
+          answer: 8
+        }
+      ],
+      9: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Square & Cube Roots',
+          question: 'Evaluate:   √144 − ∛27',
+          hint: '√144 = 12 and ∛27 = 3. Compute 12 − 3.',
+          answer: 9
+        }
+      ],
+      10: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Vertical Angles',
+          question: 'Vertical angles measure (6x + 15)° and (4x + 35)°. Solve for x.',
+          hint: 'Set the vertical angles equal: 6x + 15 = 4x + 35.',
+          answer: 10
+        }
+      ],
+      11: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Estimating Irrational Roots',
+          question: 'Estimate √115 to the nearest whole number.',
+          hint: '10² = 100 and 11² = 121. Since 115 is closer to 121, round to the nearest integer.',
+          answer: 11
+        },
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Complementary Angles',
+          question: 'Two complementary angles measure (4x + 6)° and (3x + 7)°. Solve for x.',
+          hint: 'Sum the angles to 90°: (4x + 6) + (3x + 7) = 90 → 7x + 13 = 90.',
+          answer: 11
+        }
+      ],
+      12: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Alternate Interior Angles',
+          question: 'Parallel lines cut by a transversal form alternate interior angles of (5x + 4)° and (3x + 28)°. Solve for x.',
+          hint: 'Alternate interior angles on parallel lines are equal: 5x + 4 = 3x + 28.',
+          answer: 12
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Solving Quadratic Equations',
+          question: 'Solve for positive x:   x² − 19 = 125',
+          hint: 'Add 19 to both sides: x² = 144, then take √144.',
+          answer: 12
+        },
+        {
+          unit: 'Unit 6: Functions', topic: 'Average Rate of Change',
+          question: 'Find the average rate of change of a linear function between (1, 4) and (4, 40).',
+          hint: 'Compute (40 − 4) / (4 − 1) = 36 / 3.',
+          answer: 12
+        }
+      ],
+      13: [
+        {
+          unit: 'Unit 6: Functions', topic: 'Line of Best Fit Prediction',
+          question: 'A line of best fit has the equation y = 2.5x + 3. Predict y when x = 4.',
+          hint: 'Substitute x = 4: y = 2.5(4) + 3 = 10 + 3.',
+          answer: 13
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Power & Product Laws',
+          question: 'Simplify (x⁴)³ · x¹ into the form xᵏ. What is the value of k?',
+          hint: 'Multiply exponents in (x⁴)³ to get x¹², then add 1 from x¹.',
+          answer: 13
+        }
+      ],
+      14: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Product of Powers Law',
+          question: 'Simplify x⁹ · x⁵ = xᵏ. What is the value of k?',
+          hint: 'When multiplying powers with the same base, add the exponents: 9 + 5.',
+          answer: 14
+        }
+      ],
+      15: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Supplementary Angles',
+          question: 'Two supplementary angles measure (7x + 10)° and (3x + 20)°. Solve for x.',
+          hint: 'Supplementary angles sum to 180°: (7x + 10) + (3x + 20) = 180.',
+          answer: 15
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Square & Cube Roots',
+          question: 'Evaluate:   √169 + ∛8',
+          hint: '√169 = 13 and ∛8 = 2. Add 13 + 2.',
+          answer: 15
+        }
+      ],
+      16: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Negative Exponents',
+          question: 'Evaluate:   2⁻³ × 2⁷',
+          hint: 'Add the exponents: −3 + 7 = 4, then evaluate 2⁴.',
+          answer: 16
+        },
+        {
+          unit: 'Unit 6: Functions', topic: 'Evaluating Linear Functions',
+          question: 'Given f(x) = 4x − 8, find the value of f(6).',
+          hint: 'Substitute x = 6: 4(6) − 8 = 24 − 8.',
+          answer: 16
+        }
+      ],
+      17: [
+        {
+          unit: 'Unit 6: Functions', topic: 'Finding Y-Intercept (b)',
+          question: 'Find the y-intercept (b) of a linear function with slope m = −2 passing through (4, 9).',
+          hint: 'Use y = mx + b: 9 = −2(4) + b → 9 = −8 + b.',
+          answer: 17
+        },
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Estimating Irrational Roots',
+          question: 'Estimate √295 to the nearest whole number.',
+          hint: '17² = 289 and 18² = 324. Since 295 is closer to 289, round to the nearest integer.',
+          answer: 17
+        }
+      ],
+      18: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Power of a Power Law',
+          question: 'Simplify (y³)⁶ = yⁿ. What is the exponent n?',
+          hint: 'Multiply the exponents: 3 × 6.',
+          answer: 18
+        }
+      ],
+      19: [
+        {
+          unit: 'Unit 6: Functions', topic: 'Linear Table Pattern',
+          question: 'A function table contains (1, 4), (2, 9), (3, 14), and (4, y). Assuming a constant rate of change, find y.',
+          hint: 'The output increases by +5 each step. Add 5 to 14.',
+          answer: 19
+        }
+      ],
+      20: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Same-Side Interior Angles',
+          question: 'Same-side interior angles between parallel lines measure (4x + 10)° and (3x + 30)°. Solve for x.',
+          hint: 'Same-side interior angles are supplementary (sum to 180°): 7x + 40 = 180.',
+          answer: 20
+        }
+      ],
+      21: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Solving Quadratic Equations',
+          question: 'Solve for positive x:   x² − 41 = 400',
+          hint: 'Add 41 to both sides: x² = 441, then take √441.',
+          answer: 21
+        },
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Alternate Exterior Angles',
+          question: 'Parallel lines cut by a transversal form alternate exterior angles of (3x + 12)° and (2x + 33)°. Solve for x.',
+          hint: 'Alternate exterior angles on parallel lines are equal: 3x + 12 = 2x + 33.',
+          answer: 21
+        },
+        {
+          unit: 'Unit 6: Functions', topic: 'Linear Function Modeling',
+          question: 'A linear model is given by y = 3.5x + 7. Find y when x = 4.',
+          hint: 'Compute 3.5(4) + 7 = 14 + 7.',
+          answer: 21
+        }
+      ],
+      22: [
+        {
+          unit: 'Unit 6: Functions', topic: 'Linear Rate Modeling',
+          question: 'The height of a drone is modeled by h(t) = −3t + 34. Find its height at t = 4 seconds.',
+          hint: 'Substitute t = 4: −3(4) + 34 = −12 + 34.',
+          answer: 22
+        },
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Supplementary Angles',
+          question: 'Two supplementary angles measure (5x + 15)° and (2x + 11)°. Solve for x.',
+          hint: 'Set their sum equal to 180°: 7x + 26 = 180 → 7x = 154.',
+          answer: 22
+        }
+      ],
+      23: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Angle Bisector',
+          question: 'Ray BD bisects ∠ABC. If m∠ABD = (2x − 5)° and m∠ABC = 82°, solve for x.',
+          hint: 'Half of 82° is 41°. Solve 2x − 5 = 41.',
+          answer: 23
+        }
+      ],
+      24: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Scientific Notation Operations',
+          question: 'Compute:   (3 × 10⁴) × (8 × 10⁻⁴)',
+          hint: 'Multiply coefficients (3 × 8 = 24) and add exponents (10^(4 − 4) = 10⁰ = 1).',
+          answer: 24
+        }
+      ],
+      25: [
+        {
+          unit: 'Unit 7: Exponents & Roots', topic: 'Negative Fraction Exponents',
+          question: 'Evaluate:   (1 / 5)⁻²',
+          hint: 'A negative exponent flips the fraction: (1/5)⁻² = 5².',
+          answer: 25
+        }
+      ],
+      26: [
+        {
+          unit: 'Unit 4: Tools of Geometry', topic: 'Triangle Congruence',
+          question: 'Given △ABC ≅ △DEF, side AB = 2x − 12 and corresponding side DE = 40. Solve for x.',
+          hint: 'Corresponding parts of congruent triangles are equal: 2x − 12 = 40.',
+          answer: 26
+        }
+      ]
     };
 
     // ==================== GAME STATE ====================
-    let gameState = {
+    const gameState = {
       detective1: null,
       detective2: null,
       culprit1: null,
       culprit2: null,
-      clues: [], // Array of 14 clue objects (7 for Dossier A, 7 for Dossier B)
+      clues: [],
       durationMinutes: 30,
       secondsRemaining: 1800,
       timerInterval: null,
       isPaused: false,
       cipherPreviewShift: 0,
-      totalAttempts: 0,
-      firstTryCorrect: 0,
-      selectedSuspects: new Set()
+      hintsUsed: 0
     };
 
     // ==================== INITIALIZATION ====================
     window.onload = function () {
-      populateStudentDropdowns();
+      populateDetectiveDropdowns();
       renderCipherGrid();
     };
 
-    function populateStudentDropdowns() {
+    function populateDetectiveDropdowns() {
       const sel1 = document.getElementById('detective-1');
       const sel2 = document.getElementById('detective-2');
       sel1.innerHTML = '';
       sel2.innerHTML = '';
 
-      STUDENTS.forEach((s, idx) => {
-        const opt1 = new Option(s.full, s.id);
-        const opt2 = new Option(s.full, s.id);
-        sel1.add(opt1);
-        sel2.add(opt2);
+      STUDENTS.forEach(s => {
+        sel1.add(new Option(s.full, s.id));
+        sel2.add(new Option(s.full, s.id));
       });
 
-      // Default to first two students so user can immediately click Start or customize
       sel1.selectedIndex = 0;
       sel2.selectedIndex = 1;
+      validateTeamSelection();
+    }
+
+    function pickRandomDetectivePair() {
+      const indices = STUDENTS.map((_, i) => i);
+      shuffleArray(indices);
+      document.getElementById('detective-1').selectedIndex = indices[0];
+      document.getElementById('detective-2').selectedIndex = indices[1];
+      validateTeamSelection();
     }
 
     function validateTeamSelection() {
@@ -665,49 +1451,40 @@
       if (id1 === id2) {
         warn.classList.remove('hidden');
         btn.disabled = true;
-        btn.classList.add('opacity-50', 'cursor-not-allowed');
       } else {
         warn.classList.add('hidden');
         btn.disabled = false;
-        btn.classList.remove('opacity-50', 'cursor-not-allowed');
       }
     }
 
     function setDuration(mins) {
       gameState.durationMinutes = mins;
-      document.querySelectorAll('.dur-btn').forEach(btn => {
-        btn.className = 'dur-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-noir-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition';
-      });
+      document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
       const active = document.getElementById(`dur-${mins}`);
-      if (active) {
-        active.className = 'dur-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-amber-500 text-noir-950 border border-amber-400 shadow';
-      }
+      if (active) active.classList.add('active');
     }
 
-    // ==================== CIPHER HELPERS ====================
+    // ==================== CIPHER UTILITIES ====================
     function letterToNum(ch) {
-      return ch.toUpperCase().charCodeAt(0) - 64; // A=1 ... Z=26
+      return ch.toUpperCase().charCodeAt(0) - 64; // A=1 .. Z=26
     }
 
     function numToLetter(num) {
-      const wrapped = ((num - 1) % 26 + 26) % 26 + 1;
+      const wrapped = (((num - 1) % 26) + 26) % 26 + 1;
       return String.fromCharCode(64 + wrapped);
     }
 
-    function shiftLetter(ch, shift) {
-      const num = letterToNum(ch);
-      return numToLetter(num + shift);
+    function shiftLetter(ch, delta) {
+      return numToLetter(letterToNum(ch) + delta);
     }
 
-    /**
-     * Pads a student's codename to exact 7 characters using 'X' filler letters at the end
-     * so every game consistently delivers 7 clues per culprit (14 clues total for 30 minutes).
-     */
-    function buildSevenLetterCipherWord(plainCode) {
-      const paddedPlain = plainCode.padEnd(7, 'X').slice(0, 7);
-      // Apply Caesar +3 encryption so students decode numbers -> cipher letters -> shift back 3!
-      const cipherLetters = paddedPlain.split('').map(ch => shiftLetter(ch, 3));
-      return { paddedPlain, cipherLetters };
+    function shiftStringBack3(str) {
+      return str
+        .replace(/[^A-Za-z]/g, '')
+        .toUpperCase()
+        .split('')
+        .map(ch => shiftLetter(ch, -3))
+        .join('');
     }
 
     function renderCipherGrid() {
@@ -715,18 +1492,18 @@
       grid.innerHTML = '';
       for (let i = 1; i <= 26; i++) {
         const displayChar = numToLetter(i + gameState.cipherPreviewShift);
-        const isExampleC = (i === 3 && gameState.cipherPreviewShift === 0);
+        const isC = (i === 3 && gameState.cipherPreviewShift === 0);
         const cell = document.createElement('div');
-        cell.className = `rounded-lg p-1 border ${isExampleC ? 'bg-amber-500/25 border-amber-400 text-amber-200 font-bold' : 'bg-noir-900 border-slate-800 text-slate-300'}`;
-        cell.innerHTML = `<div class="text-[10px] text-slate-400">${i}</div><div class="font-bold text-xs">${displayChar}</div>`;
+        cell.className = `cipher-cell ${isC ? 'highlight-c' : ''}`;
+        cell.innerHTML = `<div class="num">${i}</div><div class="let">${displayChar}</div>`;
         grid.appendChild(cell);
       }
-      const label = document.getElementById('cipher-shift-label');
+      const lbl = document.getElementById('cipher-shift-label');
       if (gameState.cipherPreviewShift === 0) {
-        label.textContent = 'Shift 0 (Standard A=1, C=3)';
+        lbl.textContent = 'Shift 0 (Standard A=1, C=3)';
       } else {
         const sign = gameState.cipherPreviewShift > 0 ? '+' : '';
-        label.textContent = `Shift ${sign}${gameState.cipherPreviewShift}`;
+        lbl.textContent = `Shift ${sign}${gameState.cipherPreviewShift}`;
       }
     }
 
@@ -744,18 +1521,13 @@
       document.getElementById('cipher-drawer').classList.toggle('hidden');
     }
 
-    function toggleScratchpad() {
-      document.getElementById('scratchpad-modal').classList.toggle('hidden');
+    function toggleWorkbench() {
+      document.getElementById('workbench-drawer').classList.toggle('hidden');
     }
 
     function runQuickCaesar() {
-      const raw = document.getElementById('caesar-quick-input').value.replace(/[^a-zA-Z]/g, '').toUpperCase();
-      if (!raw) {
-        document.getElementById('caesar-quick-output').textContent = '---';
-        return;
-      }
-      const decoded = raw.split('').map(ch => shiftLetter(ch, -3)).join('');
-      document.getElementById('caesar-quick-output').textContent = decoded;
+      const raw = document.getElementById('quick-caesar-in').value.replace(/[^A-Za-z]/g, '').toUpperCase();
+      document.getElementById('quick-caesar-out').textContent = raw ? shiftStringBack3(raw) : '-------';
     }
 
     // ==================== START INVESTIGATION ====================
@@ -767,67 +1539,71 @@
       gameState.detective1 = STUDENTS.find(s => s.id === id1);
       gameState.detective2 = STUDENTS.find(s => s.id === id2);
 
-      // Pick 2 random culprits from the remaining 8 classmates
+      // Randomly select 2 culprits from the remaining 8 classmates
       const pool = STUDENTS.filter(s => s.id !== id1 && s.id !== id2);
       shuffleArray(pool);
       gameState.culprit1 = pool[0];
       gameState.culprit2 = pool[1];
 
-      // Build 14 math clues (7 for Culprit 1, 7 for Culprit 2)
-      const word1 = buildSevenLetterCipherWord(gameState.culprit1.code);
-      const word2 = buildSevenLetterCipherWord(gameState.culprit2.code);
-
+      // Build 14 non-repeating math clues (7 for Suspect A, 7 for Suspect B)
       gameState.clues = [];
+      const usageCountByNum = {};
 
-      word1.cipherLetters.forEach((cipherChar, idx) => {
-        const num = letterToNum(cipherChar);
-        const qData = QUESTION_BANK[num];
-        gameState.clues.push({
-          id: `A-${idx + 1}`,
-          dossier: 'A',
-          slotIndex: idx,
-          cipherLetter: cipherChar,
-          plainLetter: word1.paddedPlain[idx],
-          isFiller: idx >= gameState.culprit1.code.length,
-          ...qData,
-          solved: false,
-          attempts: 0
+      function assignCluesForSuspect(suspect, dossierKey) {
+        const cipherChars = suspect.shifted.split('');
+        const targetChars = suspect.target.split('');
+
+        cipherChars.forEach((cipherChar, idx) => {
+          const num = letterToNum(cipherChar);
+          const variants = QUESTION_VARIANTS[num];
+          const usedIdx = usageCountByNum[num] || 0;
+          usageCountByNum[num] = usedIdx + 1;
+
+          // Pick a distinct variant each time the same number appears
+          const selectedVariant = variants[usedIdx % variants.length];
+
+          gameState.clues.push({
+            id: `${dossierKey}-${idx + 1}`,
+            dossier: dossierKey,
+            slotIndex: idx,
+            cipherLetter: cipherChar,
+            targetLetter: targetChars[idx],
+            unit: selectedVariant.unit,
+            topic: selectedVariant.topic,
+            question: selectedVariant.question,
+            hint: selectedVariant.hint,
+            answer: selectedVariant.answer,
+            solved: false,
+            hintOpened: false
+          });
         });
-      });
+      }
 
-      word2.cipherLetters.forEach((cipherChar, idx) => {
-        const num = letterToNum(cipherChar);
-        const qData = QUESTION_BANK[num];
-        gameState.clues.push({
-          id: `B-${idx + 1}`,
-          dossier: 'B',
-          slotIndex: idx,
-          cipherLetter: cipherChar,
-          plainLetter: word2.paddedPlain[idx],
-          isFiller: idx >= gameState.culprit2.code.length,
-          ...qData,
-          solved: false,
-          attempts: 0
-        });
-      });
+      assignCluesForSuspect(gameState.culprit1, 'A');
+      assignCluesForSuspect(gameState.culprit2, 'B');
 
-      // Reset stats & timer
+      // Reset timer and counters
       gameState.secondsRemaining = gameState.durationMinutes * 60;
       gameState.isPaused = false;
-      gameState.totalAttempts = 0;
-      gameState.firstTryCorrect = 0;
-      gameState.selectedSuspects.clear();
+      gameState.hintsUsed = 0;
 
-      // Update UI screens
       document.getElementById('setup-screen').classList.add('hidden');
       document.getElementById('end-screen').classList.add('hidden');
       document.getElementById('top-bar').classList.remove('hidden');
       document.getElementById('game-screen').classList.remove('hidden');
 
-      document.getElementById('header-team-names').textContent = `${gameState.detective1.code} & ${gameState.detective2.code}`;
+      document.getElementById('header-team-names').textContent =
+        `${gameState.detective1.target.replace(/X+$/, '')} & ${gameState.detective2.target.replace(/X+$/, '')}`;
 
+      document.getElementById('wb-input-a').value = '';
+      document.getElementById('wb-input-b').value = '';
+      document.getElementById('wb-output-a').textContent = '-------';
+      document.getElementById('wb-output-b').textContent = '-------';
+      document.getElementById('accusation-feedback').classList.add('hidden');
+
+      populateAccusationDropdowns();
       renderDossierBoards();
-      renderClues('ALL');
+      filterClues('ALL');
       renderLineupPreview();
       updateProgressUI();
       startTimer();
@@ -850,7 +1626,7 @@
         updateTimerDisplay();
         if (gameState.secondsRemaining <= 0) {
           clearInterval(gameState.timerInterval);
-          endGame(false, 'Time Expired! The culprits escaped with the exam papers before the warrant was filed.');
+          endGame(false, 'Time expired! The 30-minute window closed before both culprits were arrested.');
         }
       }, 1000);
     }
@@ -859,80 +1635,64 @@
       const secs = Math.max(0, gameState.secondsRemaining);
       const m = Math.floor(secs / 60);
       const s = secs % 60;
-      const formatted = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      const display = document.getElementById('timer-display');
+      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
       const box = document.getElementById('timer-box');
-
-      display.textContent = formatted;
-
+      box.classList.remove('warning', 'urgent');
       if (secs <= 60) {
-        display.className = 'font-mono font-extrabold text-base sm:text-lg text-red-400 tracking-wider';
-        box.className = 'flex items-center gap-2 bg-red-950/80 border-2 border-red-500 px-3.5 py-1.5 rounded-xl shadow-lg timer-urgent';
+        box.classList.add('urgent');
       } else if (secs <= 300) {
-        display.className = 'font-mono font-extrabold text-base sm:text-lg text-amber-300 tracking-wider';
-        box.className = 'flex items-center gap-2 bg-amber-950/60 border-2 border-amber-400 px-3.5 py-1.5 rounded-xl shadow-lg';
-      } else {
-        display.className = 'font-mono font-extrabold text-base sm:text-lg text-amber-400 tracking-wider';
-        box.className = 'flex items-center gap-2 bg-noir-950 border-2 border-amber-500/50 px-3.5 py-1.5 rounded-xl shadow-lg';
+        box.classList.add('warning');
       }
     }
 
     function togglePause() {
       gameState.isPaused = !gameState.isPaused;
-      const btn = document.getElementById('pause-btn');
-      btn.textContent = gameState.isPaused ? '▶' : 'II';
+      document.getElementById('pause-btn').textContent = gameState.isPaused ? '▶' : 'II';
     }
 
-    // ==================== RENDER DOSSIER SLOTS & CLUES ====================
+    // ==================== DOSSIERS & CLUES RENDERING ====================
     function renderDossierBoards() {
-      renderSingleDossierSlots('A', 'slots-suspect-1', 'revealed-name-1', 'amber');
-      renderSingleDossierSlots('B', 'slots-suspect-2', 'revealed-name-2', 'sky');
+      renderSingleDossier('A', 'slots-suspect-1', 'revealed-name-1', 'solved-a');
+      renderSingleDossier('B', 'slots-suspect-2', 'revealed-name-2', 'solved-b');
     }
 
-    function renderSingleDossierSlots(dossierKey, containerId, nameId, color) {
+    function renderSingleDossier(dossierKey, containerId, targetLabelId, solvedClass) {
       const container = document.getElementById(containerId);
       container.innerHTML = '';
       const dossierClues = gameState.clues.filter(c => c.dossier === dossierKey);
 
-      let decodedWord = '';
-
+      let decodedTarget = '';
       dossierClues.forEach(clue => {
         const slot = document.createElement('div');
         if (clue.solved) {
-          decodedWord += clue.plainLetter;
-          slot.className = `w-11 h-14 rounded-xl bg-${color}-500/20 border border-${color}-400 flex flex-col items-center justify-center shadow`;
+          decodedTarget += clue.targetLetter;
+          slot.className = `letter-slot ${solvedClass}`;
           slot.innerHTML = `
-            <span class="text-[10px] font-mono text-slate-400">${clue.answer}→${clue.cipherLetter}</span>
-            <span class="text-lg font-mono font-extrabold text-white">${clue.plainLetter}</span>
+            <span class="slot-sub">${clue.answer}→${clue.cipherLetter}</span>
+            <span class="slot-main">${clue.targetLetter}</span>
           `;
         } else {
-          decodedWord += '?';
-          slot.className = 'w-11 h-14 rounded-xl bg-noir-900 border border-slate-700 border-dashed flex flex-col items-center justify-center';
+          decodedTarget += '?';
+          slot.className = 'letter-slot';
           slot.innerHTML = `
-            <span class="text-[10px] font-mono text-slate-500">${clue.id}</span>
-            <span class="text-base font-mono font-bold text-slate-600">?</span>
+            <span class="slot-sub">${clue.id}</span>
+            <span class="slot-main" style="color:var(--text-500);">?</span>
           `;
         }
         container.appendChild(slot);
       });
 
-      // Strip trailing 'X' padding if all letters are solved
-      const allSolved = dossierClues.every(c => c.solved);
-      const displayWord = allSolved ? decodedWord.replace(/X+$/, '') : decodedWord;
-      document.getElementById(nameId).textContent = displayWord;
+      document.getElementById(targetLabelId).textContent = decodedTarget;
     }
 
     let currentFilter = 'ALL';
 
     function filterClues(filter) {
       currentFilter = filter;
-      document.querySelectorAll('.filter-tab').forEach(btn => {
-        btn.className = 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-noir-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition';
-      });
+      document.querySelectorAll('.filter-tab').forEach(btn => btn.classList.remove('active'));
       const active = document.getElementById(`tab-${filter}`);
-      if (active) {
-        active.className = 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-noir-950 shadow transition';
-      }
+      if (active) active.classList.add('active');
       renderClues(filter);
     }
 
@@ -946,79 +1706,69 @@
 
       list.forEach(clue => {
         const isA = clue.dossier === 'A';
-        const badgeColor = isA ? 'text-amber-400 bg-amber-500/15 border-amber-500/30' : 'text-sky-400 bg-sky-500/15 border-sky-500/30';
-
         const card = document.createElement('article');
-        card.id = `card-${clue.id}`;
-        card.className = `rounded-2xl p-5 border transition shadow-lg ${
-          clue.solved
-            ? 'bg-emerald-950/25 border-emerald-500/40'
-            : 'bg-noir-900/95 border-slate-800 hover:border-slate-700'
-        }`;
+        card.className = `clue-card ${clue.solved ? 'solved' : ''}`;
 
         card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg border font-mono font-extrabold text-xs ${badgeColor}">
-                Clue ${clue.id}
-              </span>
-              <span class="text-xs font-semibold text-slate-400">${clue.unit}</span>
+          <div>
+            <div class="clue-meta" style="margin-bottom:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span class="clue-id-badge ${isA ? 'clue-id-a' : 'clue-id-b'}">Clue ${clue.id}</span>
+                <span style="font-size:0.76rem;font-weight:700;color:var(--text-400);">${clue.unit}</span>
+              </div>
+              <span class="topic-tag">${clue.topic}</span>
             </div>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-noir-800 text-slate-300 border border-slate-700">
-              ${clue.topic}
-            </span>
-          </div>
 
-          <p class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed mb-4">
-            ${clue.question}
-          </p>
+            <p class="clue-question">${clue.question}</p>
 
-          <!-- Hint Box -->
-          <div id="hint-${clue.id}" class="hidden mb-4 p-3 rounded-xl bg-sky-950/40 border border-sky-500/30 text-xs text-sky-200">
-            <strong class="text-sky-400">Forensic Hint:</strong> ${clue.hint}
+            <div id="hint-${clue.id}" class="hint-box ${clue.hintOpened ? '' : 'hidden'}" style="margin-top:0.75rem;">
+              <strong style="color:var(--sky-400);">Forensic Hint:</strong> ${clue.hint}
+            </div>
           </div>
 
           ${
             clue.solved
-              ? `<div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-emerald-500/20">
-                  <div class="flex items-center gap-2 text-emerald-400 text-xs sm:text-sm font-bold">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                    <span>Solved! Answer = <span class="font-mono text-white">${clue.answer}</span></span>
-                  </div>
-                  <div class="font-mono text-xs bg-noir-950 px-3 py-1.5 rounded-xl border border-emerald-500/30 text-slate-300">
-                    Cipher: <span class="text-amber-300 font-bold">${clue.cipherLetter}</span> → Shift (-3): <span class="text-emerald-400 font-extrabold text-sm">${clue.plainLetter}</span>
-                  </div>
+              ? `<div class="clue-footer" style="justify-content:space-between;border-top-color:rgba(16,185,129,0.25);">
+                  <span style="color:var(--emerald-400);font-size:0.84rem;font-weight:800;">
+                    ✓ Solved! Value = <span class="mono" style="color:#fff;">${clue.answer}</span>
+                  </span>
+                  <span class="mono" style="font-size:0.78rem;background:var(--bg-950);padding:0.3rem 0.6rem;border-radius:9px;border:1px solid rgba(16,185,129,0.35);">
+                    Encrypted: <strong style="color:var(--amber-300);">${clue.cipherLetter}</strong> → Shift (-3): <strong style="color:var(--emerald-400);">${clue.targetLetter}</strong>
+                  </span>
                 </div>`
-              : `<div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800">
-                  <input
-                    id="input-${clue.id}"
-                    type="number"
-                    min="1"
-                    max="26"
-                    placeholder="Ans (1–26)"
-                    onkeydown="if(event.key==='Enter') checkClueAnswer('${clue.id}')"
-                    class="w-32 bg-noir-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-400"
-                  />
-                  <button
-                    onclick="checkClueAnswer('${clue.id}')"
-                    class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-noir-950 font-bold text-xs sm:text-sm transition shadow">
-                    Decode
-                  </button>
-                  <button
-                    onclick="toggleHint('${clue.id}')"
-                    class="ml-auto px-3 py-2 rounded-xl bg-noir-800 hover:bg-slate-700 border border-slate-700 text-xs text-sky-300 font-semibold transition">
-                    Hint
-                  </button>
-                </div>
-                <p id="msg-${clue.id}" class="hidden mt-2 text-xs text-red-400 font-semibold"></p>`
+              : `<div>
+                  <div class="clue-footer">
+                    <input
+                      id="input-${clue.id}"
+                      type="number"
+                      min="1"
+                      max="26"
+                      placeholder="1–26"
+                      class="clue-input"
+                      onkeydown="if(event.key==='Enter') checkClueAnswer('${clue.id}')"
+                    />
+                    <button type="button" class="btn-primary" onclick="checkClueAnswer('${clue.id}')" style="padding:0.52rem 0.95rem;font-size:0.82rem;">
+                      Decode
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="toggleHint('${clue.id}')" style="margin-left:auto;">
+                      💡 Forensic Hint
+                    </button>
+                  </div>
+                  <p id="msg-${clue.id}" class="hidden" style="margin-top:0.45rem;color:var(--red-400);font-size:0.78rem;font-weight:700;"></p>
+                </div>`
           }
         `;
-
         container.appendChild(card);
       });
     }
 
     function toggleHint(clueId) {
+      const clue = gameState.clues.find(c => c.id === clueId);
+      if (!clue) return;
+      if (!clue.hintOpened) {
+        clue.hintOpened = true;
+        gameState.hintsUsed++;
+      }
       document.getElementById(`hint-${clueId}`).classList.toggle('hidden');
     }
 
@@ -1031,35 +1781,77 @@
       const val = parseInt(input.value, 10);
 
       if (isNaN(val) || val < 1 || val > 26) {
-        msg.textContent = 'Enter a whole number between 1 and 26 (matching A=1 to Z=26).';
+        msg.textContent = 'Enter a whole number between 1 and 26 (A=1 to Z=26).';
         msg.classList.remove('hidden');
+        input.classList.add('error');
         return;
       }
 
-      gameState.totalAttempts++;
-      clue.attempts++;
-
       if (val === clue.answer) {
         clue.solved = true;
-        if (clue.attempts === 1) gameState.firstTryCorrect++;
         renderDossierBoards();
         renderClues(currentFilter);
         updateProgressUI();
+        syncSolvedLettersToWorkbench();
       } else {
-        msg.textContent = `Incorrect value (${val}). Check your steps or click Hint!`;
+        msg.textContent = `Value ${val} does not match the cipher lock. Check your algebra or open the Forensic Hint!`;
         msg.classList.remove('hidden');
-        input.classList.add('border-red-500');
+        input.classList.add('error');
       }
     }
 
     function updateProgressUI() {
-      const solvedCount = gameState.clues.filter(c => c.solved).length;
-      const aCount = gameState.clues.filter(c => c.dossier === 'A' && c.solved).length;
-      const bCount = gameState.clues.filter(c => c.dossier === 'B' && c.solved).length;
+      const totalSolved = gameState.clues.filter(c => c.solved).length;
+      const aSolved = gameState.clues.filter(c => c.dossier === 'A' && c.solved).length;
+      const bSolved = gameState.clues.filter(c => c.dossier === 'B' && c.solved).length;
 
-      document.getElementById('header-progress').textContent = `${solvedCount} / 14`;
-      document.getElementById('dossier-a-status').textContent = `${aCount}/7 Clues`;
-      document.getElementById('dossier-b-status').textContent = `${bCount}/7 Clues`;
+      document.getElementById('header-progress').textContent = `${totalSolved} / 14`;
+      document.getElementById('dossier-a-status').textContent = `${aSolved}/7 Solved`;
+      document.getElementById('dossier-b-status').textContent = `${bSolved}/7 Solved`;
+    }
+
+    // ==================== WORKBENCH & ACCUSATION ====================
+    function syncSolvedLettersToWorkbench() {
+      const cipherA = gameState.clues
+        .filter(c => c.dossier === 'A')
+        .map(c => (c.solved ? c.cipherLetter : '?'))
+        .join('');
+      const cipherB = gameState.clues
+        .filter(c => c.dossier === 'B')
+        .map(c => (c.solved ? c.cipherLetter : '?'))
+        .join('');
+
+      document.getElementById('wb-input-a').value = cipherA;
+      document.getElementById('wb-input-b').value = cipherB;
+      updateWorkbench();
+    }
+
+    function updateWorkbench() {
+      const rawA = document.getElementById('wb-input-a').value.toUpperCase();
+      const rawB = document.getElementById('wb-input-b').value.toUpperCase();
+
+      const decodeWithMask = str =>
+        str
+          .split('')
+          .map(ch => (/[A-Z]/.test(ch) ? shiftLetter(ch, -3) : '?'))
+          .join('');
+
+      document.getElementById('wb-output-a').textContent = rawA ? decodeWithMask(rawA) : '-------';
+      document.getElementById('wb-output-b').textContent = rawB ? decodeWithMask(rawB) : '-------';
+    }
+
+    function populateAccusationDropdowns() {
+      const selA = document.getElementById('accuse-suspect-a');
+      const selB = document.getElementById('accuse-suspect-b');
+      selA.innerHTML = '<option value="">-- Select Suspect A --</option>';
+      selB.innerHTML = '<option value="">-- Select Suspect B --</option>';
+
+      const suspects = STUDENTS.filter(s => s.id !== gameState.detective1.id && s.id !== gameState.detective2.id);
+      suspects.forEach(s => {
+        const label = `${s.full}  [Target: ${s.target}]`;
+        selA.add(new Option(label, s.id));
+        selB.add(new Option(label, s.id));
+      });
     }
 
     function renderLineupPreview() {
@@ -1067,147 +1859,94 @@
       container.innerHTML = '';
 
       STUDENTS.forEach(s => {
-        const isDetective = s.id === gameState.detective1.id || s.id === gameState.detective2.id;
-        const card = document.createElement('div');
-        card.className = `p-2.5 rounded-xl border text-xs ${
-          isDetective
-            ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-300'
-            : 'bg-noir-950 border-slate-800 text-slate-300'
-        }`;
-        card.innerHTML = `
-          <div class="font-mono font-bold ${isDetective ? 'text-emerald-400' : 'text-amber-400'}">
-            ${s.code} ${isDetective ? '(DETECTIVE)' : ''}
+        const isDet = s.id === gameState.detective1.id || s.id === gameState.detective2.id;
+        const div = document.createElement('div');
+        div.className = `roster-item ${isDet ? 'cleared' : ''}`;
+        div.innerHTML = `
+          <div class="mono" style="font-weight:800;color:${isDet ? 'var(--emerald-400)' : 'var(--amber-400)'};">
+            ${s.target} ${isDet ? '(CLEARED)' : ''}
           </div>
-          <div class="truncate text-[11px] text-slate-400 mt-0.5">${s.full}</div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    // ==================== ACCUSATION MODAL & VERIFICATION ====================
-    function openAccusationModal() {
-      const grid = document.getElementById('suspect-selection-grid');
-      grid.innerHTML = '';
-      gameState.selectedSuspects.clear();
-      document.getElementById('accusation-feedback').classList.add('hidden');
-
-      const suspects = STUDENTS.filter(s => s.id !== gameState.detective1.id && s.id !== gameState.detective2.id);
-
-      suspects.forEach(s => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = `suspect-btn-${s.id}`;
-        btn.onclick = () => toggleSuspectChoice(s.id);
-        btn.className = 'p-3 rounded-2xl bg-noir-950 border border-slate-800 hover:border-slate-600 text-left transition flex items-center justify-between';
-        btn.innerHTML = `
-          <div>
-            <div class="font-mono font-bold text-sm text-white">${s.code}</div>
-            <div class="text-xs text-slate-400">${s.full}</div>
+          <div style="color:var(--text-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0.15rem;">
+            ${s.full}
           </div>
-          <span id="check-${s.id}" class="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-xs"></span>
         `;
-        grid.appendChild(btn);
-      });
-
-      document.getElementById('accusation-modal').classList.remove('hidden');
-    }
-
-    function closeAccusationModal() {
-      document.getElementById('accusation-modal').classList.add('hidden');
-    }
-
-    function toggleSuspectChoice(id) {
-      const feedback = document.getElementById('accusation-feedback');
-      feedback.classList.add('hidden');
-
-      if (gameState.selectedSuspects.has(id)) {
-        gameState.selectedSuspects.delete(id);
-      } else {
-        if (gameState.selectedSuspects.size >= 2) {
-          feedback.textContent = 'You can only select 2 suspects! Deselect one first.';
-          feedback.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-amber-500/20 border border-amber-500/40 text-amber-300';
-          feedback.classList.remove('hidden');
-          return;
-        }
-        gameState.selectedSuspects.add(id);
-      }
-
-      // Refresh button visuals
-      const suspects = STUDENTS.filter(s => s.id !== gameState.detective1.id && s.id !== gameState.detective2.id);
-      suspects.forEach(s => {
-        const btn = document.getElementById(`suspect-btn-${s.id}`);
-        const chk = document.getElementById(`check-${s.id}`);
-        if (gameState.selectedSuspects.has(s.id)) {
-          btn.className = 'p-3 rounded-2xl bg-red-950/50 border-2 border-red-500 text-left transition flex items-center justify-between';
-          chk.className = 'w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center text-xs font-bold';
-          chk.textContent = '✓';
-        } else {
-          btn.className = 'p-3 rounded-2xl bg-noir-950 border border-slate-800 hover:border-slate-600 text-left transition flex items-center justify-between';
-          chk.className = 'w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-xs';
-          chk.textContent = '';
-        }
+        container.appendChild(div);
       });
     }
 
     function verifyAccusation() {
-      const feedback = document.getElementById('accusation-feedback');
-      if (gameState.selectedSuspects.size !== 2) {
-        feedback.textContent = 'Please select exactly 2 suspects before issuing the warrant.';
-        feedback.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-amber-500/20 border border-amber-500/40 text-amber-300';
-        feedback.classList.remove('hidden');
+      const pickA = document.getElementById('accuse-suspect-a').value;
+      const pickB = document.getElementById('accuse-suspect-b').value;
+      const fb = document.getElementById('accusation-feedback');
+
+      if (!pickA || !pickB) {
+        fb.textContent = 'Please choose both Suspect A and Suspect B before submitting your warrant.';
+        fb.style.background = 'rgba(245, 158, 11, 0.16)';
+        fb.style.border = '1px solid rgba(245, 158, 11, 0.4)';
+        fb.style.color = 'var(--amber-300)';
+        fb.classList.remove('hidden');
         return;
       }
 
-      const chosen = Array.from(gameState.selectedSuspects);
-      const isMatch = chosen.includes(gameState.culprit1.id) && chosen.includes(gameState.culprit2.id);
+      if (pickA === pickB) {
+        fb.textContent = 'Suspect A and Suspect B must be two different classmates!';
+        fb.style.background = 'rgba(245, 158, 11, 0.16)';
+        fb.style.border = '1px solid rgba(245, 158, 11, 0.4)';
+        fb.style.color = 'var(--amber-300)';
+        fb.classList.remove('hidden');
+        return;
+      }
 
-      if (isMatch) {
+      const chosen = [pickA, pickB];
+      const isCorrect = chosen.includes(gameState.culprit1.id) && chosen.includes(gameState.culprit2.id);
+
+      if (isCorrect) {
         clearInterval(gameState.timerInterval);
-        closeAccusationModal();
-        endGame(true, `Detectives ${gameState.detective1.code} & ${gameState.detective2.code} cracked the Quarter 2 Math ciphers and caught both accomplices!`);
+        endGame(true, `Detectives ${gameState.detective1.full} and ${gameState.detective2.full} cracked all ciphers and caught both accomplices!`);
       } else {
-        // Deduct 2 minutes penalty
         gameState.secondsRemaining = Math.max(0, gameState.secondsRemaining - 120);
         updateTimerDisplay();
-        feedback.textContent = 'Wrong suspects! The warrant was rejected (−2:00 penalty). Double-check your Caesar Shift (-3) letters!';
-        feedback.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-red-500/20 border border-red-500/40 text-red-300';
-        feedback.classList.remove('hidden');
+        fb.textContent = 'Incorrect suspects! Warrant rejected (−2:00 penalty). Verify your Caesar (-3) shifted target codes!';
+        fb.style.background = 'rgba(239, 68, 68, 0.16)';
+        fb.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+        fb.style.color = 'var(--red-400)';
+        fb.classList.remove('hidden');
       }
     }
 
-    // ==================== END SCREEN & RESET ====================
+    // ==================== END GAME & RESET ====================
     function endGame(isVictory, subtitleText) {
       document.getElementById('top-bar').classList.add('hidden');
       document.getElementById('game-screen').classList.add('hidden');
-      document.getElementById('scratchpad-modal').classList.add('hidden');
+      document.getElementById('workbench-drawer').classList.add('hidden');
       document.getElementById('end-screen').classList.remove('hidden');
 
-      const banner = document.getElementById('end-banner-bar');
       const badge = document.getElementById('end-badge');
       const title = document.getElementById('end-title');
+      const bar = document.getElementById('end-banner-bar');
 
       if (isVictory) {
-        banner.className = 'absolute top-0 left-0 right-0 h-2 bg-emerald-500';
-        badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-4';
-        badge.textContent = 'Case Closed • Exam Recovered!';
+        bar.style.background = 'var(--emerald-400)';
+        badge.style.background = 'rgba(16,185,129,0.16)';
+        badge.style.borderColor = 'rgba(16,185,129,0.38)';
+        badge.style.color = 'var(--emerald-400)';
+        badge.textContent = 'Case Closed • Exam Papers Recovered!';
         title.textContent = 'Mystery Solved!';
       } else {
-        banner.className = 'absolute top-0 left-0 right-0 h-2 bg-red-500';
-        badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-mono font-bold uppercase tracking-wider mb-4';
-        badge.textContent = 'Case Cold • Time Ran Out';
+        bar.style.background = 'var(--red-500)';
+        badge.style.background = 'rgba(239,68,68,0.16)';
+        badge.style.borderColor = 'rgba(239,68,68,0.38)';
+        badge.style.color = 'var(--red-400)';
+        badge.textContent = 'Time Expired • Case Cold';
         title.textContent = 'The Culprits Escaped!';
       }
 
       document.getElementById('end-subtitle').textContent = subtitleText;
-
-      const w1 = buildSevenLetterCipherWord(gameState.culprit1.code);
-      const w2 = buildSevenLetterCipherWord(gameState.culprit2.code);
-
       document.getElementById('final-culprit-1').textContent = gameState.culprit1.full;
-      document.getElementById('final-code-1').textContent = `Cipher: ${w1.cipherLetters.join('')} → Shift (-3): ${gameState.culprit1.code}`;
+      document.getElementById('final-code-1').textContent = `Cipher: ${gameState.culprit1.shifted} → (-3) Target: ${gameState.culprit1.target}`;
 
       document.getElementById('final-culprit-2').textContent = gameState.culprit2.full;
-      document.getElementById('final-code-2').textContent = `Cipher: ${w2.cipherLetters.join('')} → Shift (-3): ${gameState.culprit2.code}`;
+      document.getElementById('final-code-2').textContent = `Cipher: ${gameState.culprit2.shifted} → (-3) Target: ${gameState.culprit2.target}`;
 
       const secs = Math.max(0, gameState.secondsRemaining);
       const m = Math.floor(secs / 60);
@@ -1216,15 +1955,11 @@
 
       const solvedCount = gameState.clues.filter(c => c.solved).length;
       document.getElementById('stat-clues').textContent = `${solvedCount} / 14`;
+      document.getElementById('stat-hints').textContent = `${gameState.hintsUsed}`;
 
-      const acc = gameState.totalAttempts > 0
-        ? Math.round((gameState.firstTryCorrect / Math.max(solvedCount, 1)) * 100)
-        : 0;
-      document.getElementById('stat-accuracy').textContent = `${Math.min(100, acc)}%`;
-
-      let rank = 'Junior Sleuth';
-      if (isVictory && secs >= 600) rank = 'Chief Math Detective';
-      else if (isVictory) rank = 'Senior Investigator';
+      let rank = 'Junior Investigator';
+      if (isVictory && secs >= 600 && gameState.hintsUsed <= 2) rank = 'Chief Math Detective';
+      else if (isVictory) rank = 'Senior Forensic Sleuth';
       document.getElementById('stat-rank').textContent = rank;
     }
 
@@ -1234,6 +1969,20 @@
       document.getElementById('game-screen').classList.add('hidden');
       document.getElementById('top-bar').classList.add('hidden');
       document.getElementById('setup-screen').classList.remove('hidden');
+    }
+
+    // ==================== STANDALONE OFFLINE HTML DOWNLOAD ====================
+    function downloadStandaloneHTML() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Math-Year-8-1-Midnight-Exam-Heist.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     }
   </script>
 </body>
